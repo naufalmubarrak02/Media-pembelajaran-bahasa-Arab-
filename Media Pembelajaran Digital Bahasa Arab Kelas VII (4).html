@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التَّعَارُفُ وَالْمَرَافِقُ الْمَدْرَسِيَّةُ - Media Pembelajaran Bahasa Arab Kelas VII</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Amiri / Noto Naskh Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['"Scheherazade New"', '"Noto Naskh Arabic"', 'Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Pengaturan tipografi Arab dan efek kartu balik 3D */
+    .arabic-text {
+      font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.15;
+    }
+    .arabic-lg {
+      font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.25;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom scrollbar lembut untuk navigasi tab di perangkat mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Pengaturan khusus cetak / simpan PDF laporan evaluasi */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, nav, footer, .no-print {
+        display: none !important;
+      }
+      #tab-evaluasi {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-emerald-50/60 text-slate-800 min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast / Kotak Pesan Notifikasi (Pengganti alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-emerald-900 text-white px-5 py-3.5 shadow-xl border border-emerald-700 transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span id="toast-icon" class="text-amber-300 text-lg mt-0.5">✦</span>
+      <p id="toast-message" class="text-sm font-medium leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Modal Pembuka Islami & Panca Cinta -->
+  <div id="islamic-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-emerald-100 relative">
+      <div class="flex items-center justify-between mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+          Pembiasaan Islami & Panca Cinta
+        </span>
+        <button onclick="toggleModal('islamic-modal', false)" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-800 to-teal-900 text-white rounded-2xl p-5 mb-5 text-center shadow-inner">
+        <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-2">Salam & Doa Sebelum Belajar</p>
+        <p class="arabic-lg text-2xl sm:text-3xl font-bold text-white mb-2">
+          السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+        </p>
+        <p class="arabic-lg text-xl sm:text-2xl text-amber-200 mb-2">
+          رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا وَرَسُولًا. رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا
+        </p>
+        <p class="text-xs text-emerald-100 italic">
+          "Aku ridha Allah sebagai Tuhanku, Islam sebagai agamaku, dan Muhammad sebagai Nabi dan Rasul. Ya Rabbku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman."
+        </p>
+      </div>
+
+      <div class="space-y-3 mb-6">
+        <h3 class="font-bold text-slate-800 text-sm">Nilai Panca Cinta yang Kita Tanamkan Hari Ini:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <p class="font-bold text-emerald-900 mb-1">1. Cinta Allah & Rasul-Nya</p>
+            <p class="text-slate-600">Membiasakan salam, doa, adab Islami, dan salat berjamaah.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <p class="font-bold text-amber-900 mb-1">2. Cinta Ilmu</p>
+            <p class="text-slate-600">Tekun menghafal mufradat bahasa Al-Qur'an dan jujur berlatih.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-teal-50 border border-teal-200">
+            <p class="font-bold text-teal-900 mb-1">3. Cinta Diri & Sesama</p>
+            <p class="text-slate-600">Ramah menyapa teman, menjaga kebersihan, dan saling menghargai.</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="toggleModal('islamic-modal', false)" class="w-full py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition shadow-md">
+        Bismillah, Mulai Belajar
+      </button>
+    </div>
+  </div>
+
+  <!-- Header Utama -->
+  <header class="bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-800 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              Bahasa Arab • Fase D / Kelas VII
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-emerald-100">
+              SMP Muhammadiyah 1 Surabaya
+            </span>
+          </div>
+          <h1 class="arabic-lg text-3xl sm:text-4xl font-bold text-white tracking-wide">
+            التَّعَارُفُ وَالْمَرَافِقُ الْمَدْرَسِيَّةُ
+          </h1>
+          <p class="text-emerald-100 text-sm sm:text-base font-medium mt-0.5">
+            At-Ta'aruf wa Al-Marafiq Al-Madrasiyyah — Perkenalan Diri dan Fasilitas Sekolah
+          </p>
+        </div>
+
+        <!-- Tombol Aksi Header -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="toggleModal('islamic-modal', true)" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-semibold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+            <span>🤲</span>
+            <span>Salam, Doa & Panca Cinta</span>
+          </button>
+          <button onclick="speakArabic('السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، أَهْلًا وَسَهْلًا')" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-medium text-xs sm:text-sm border border-white/20 transition flex items-center gap-2">
+            <span>🔊</span>
+            <span>Sapaan Arab</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner Panca Cinta Ringkas -->
+      <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-emerald-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-amber-300">Panca Cinta:</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10">Cinta Allah & Rasul-Nya</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10">Cinta Ilmu</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10">Cinta Diri & Sesama</span>
+        </div>
+        <div class="text-emerald-200">
+          Alokasi: 2 JP × 40 Menit • Semester Ganjil
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Tab -->
+    <nav class="bg-emerald-950/50 border-t border-white/10 sticky top-0 z-30 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex overflow-x-auto no-scrollbar gap-1.5 py-2.5" role="tablist">
+          <button onclick="switchTab('tab-qiraah')" id="btn-tab-qiraah" class="tab-btn active-tab shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white text-emerald-900 shadow">
+            <span>📖</span>
+            <span>1. Qira'ah (Teks)</span>
+          </button>
+          <button onclick="switchTab('tab-mufradat')" id="btn-tab-mufradat" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>🗂️</span>
+            <span>2. Mufradat & Flashcard</span>
+          </button>
+          <button onclick="switchTab('tab-nahwu')" id="btn-tab-nahwu" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>🧩</span>
+            <span>3. Nahwu (Kaidah)</span>
+          </button>
+          <button onclick="switchTab('tab-kuis')" id="btn-tab-kuis" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>✍️</span>
+            <span>4. Kuis Interaktif</span>
+          </button>
+          <button onclick="switchTab('tab-muhadatsah')" id="btn-tab-muhadatsah" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>🗣️</span>
+            <span>5. Muhadatsah & Kitabah</span>
+          </button>
+          <button onclick="switchTab('tab-evaluasi')" id="btn-tab-evaluasi" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-amber-200 hover:bg-white/10 border border-amber-400/30">
+            <span>📊</span>
+            <span>6. Evaluasi & Rubrik</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: QIRA'AH ==================== -->
+    <section id="tab-qiraah" class="tab-panel space-y-6">
+      <!-- Info & Kontrol Qira'ah -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tujuan Pembelajaran 1.1 & 1.2</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Teks Percakapan (اَلْحِوَارُ)</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Simak pelafalan, perhatikan makhraj huruf (<span class="arabic-text font-bold text-emerald-800 px-1">ع، ط، ظ</span>) serta panjang-pendek harakat, lalu latih secara berpasangan.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="toggleAllTranslations()" id="btn-toggle-all-trans" class="px-4 py-2.5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold text-xs sm:text-sm transition">
+              👁️ Tampilkan Semua Terjemahan
+            </button>
+            <button onclick="playFullDialog()" id="btn-play-all" class="px-4 py-2.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+              ▶️ Putar Dialog Penuh
+            </button>
+          </div>
+        </div>
+
+        <!-- Panduan Makhraj Singkat -->
+        <div class="mt-4 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex flex-wrap items-center gap-3 text-xs text-amber-950">
+          <span class="font-bold px-2.5 py-1 rounded-lg bg-amber-200/70">Fokus Makhraj & Harakat:</span>
+          <span><strong>ع</strong> (tenggorokan tengah: <em>'afwan, mal'abun, wasi'atun</em>)</span>
+          <span>•</span>
+          <span><strong>ط</strong> (tebal: <em>thalibun</em>)</span>
+          <span>•</span>
+          <span><strong>ظ</strong> (tebal ujung lidah: <em>nazhifatun</em>)</span>
+        </div>
+      </div>
+
+      <!-- Daftar 12 Baris Dialog -->
+      <div id="dialog-container" class="space-y-3.5">
+        <!-- Diisi via JavaScript -->
+      </div>
+
+      <!-- Latihan Pemahaman Teks (5 Soal: 3 Tersurat & 2 Tersirat) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Pemahaman Bacaan (TP 1.2)</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">5 Pertanyaan Pemahaman Teks (Tersurat & Tersirat)</h3>
+          </div>
+          <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 text-slate-600">Klik tombol untuk cek kunci & pembahasan</span>
+        </div>
+
+        <div id="comprehension-container" class="space-y-4">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MUFRADAT & FLASHCARD ==================== -->
+    <section id="tab-mufradat" class="tab-panel hidden space-y-6">
+      <!-- Mode Flashcard Interaktif -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Latihan Hafalan Mandiri</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Kartu Balik Mufradat (Flashcards)</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="flashcard-filter" onchange="filterFlashcards()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="all">Semua Kosakata (33)</option>
+              <option value="inti">Kosakata Teks Inti (23)</option>
+              <option value="pengayaan">Pengayaan Fasilitas (10)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Kartu 3D -->
+        <div class="max-w-lg mx-auto">
+          <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-64 sm:h-72 w-full">
+            <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+              <!-- Sisi Depan (Arab) -->
+              <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-emerald-800 to-teal-900 text-white p-6 flex flex-col items-center justify-between shadow-lg border border-emerald-700">
+                <div class="w-full flex items-center justify-between text-xs text-emerald-200">
+                  <span id="fc-badge-cat" class="px-3 py-1 rounded-full bg-white/10 font-medium">Kosakata Inti</span>
+                  <span id="fc-counter">1 / 33</span>
+                </div>
+                <div class="text-center my-auto">
+                  <p id="fc-arabic" class="arabic-lg text-4xl sm:text-5xl font-bold text-white mb-2">مَسْجِدٌ</p>
+                  <p class="text-xs text-amber-300">Ketuk kartu untuk melihat arti & jenis kata</p>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard()" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition">
+                  🔊 Dengarkan Pelafalan
+                </button>
+              </div>
+
+              <!-- Sisi Belakang (Arti & Gender) -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-white text-slate-800 p-6 flex flex-col items-center justify-between shadow-lg border-2 border-emerald-600">
+                <div class="w-full flex items-center justify-between text-xs">
+                  <span id="fc-gender-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold">Mudzakkar (هَذَا)</span>
+                  <span class="text-slate-400">Ketuk untuk kembali</span>
+                </div>
+                <div class="text-center my-auto space-y-2">
+                  <p id="fc-meaning" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">Masjid</p>
+                  <p id="fc-arabic-small" class="arabic-text text-2xl text-slate-600">مَسْجِدٌ</p>
+                  <p id="fc-note" class="text-xs text-slate-500 max-w-xs mx-auto">Contoh: هَذَا مَسْجِدٌ (Ini masjid)</p>
+                </div>
+                <div class="text-xs font-medium text-teal-700">
+                  SMP Muhammadiyah 1 Surabaya
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigasi Flashcard -->
+          <div class="flex items-center justify-center gap-3 mt-5">
+            <button onclick="prevCard()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition">
+              ← Sebelumnya
+            </button>
+            <button onclick="shuffleCard()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs sm:text-sm transition">
+              🔀 Acak
+            </button>
+            <button onclick="nextCard()" class="px-4 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm transition">
+              Selanjutnya →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Lengkap Kosakata -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Daftar Mufradat (اَلْمُفْرَدَاتُ)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Klik ikon speaker untuk mendengarkan bacaan tiap kosakata.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setVocabFilter('all')" id="vfilter-all" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white">Semua</button>
+            <button onclick="setVocabFilter('inti')" id="vfilter-inti" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Teks Inti</button>
+            <button onclick="setVocabFilter('pengayaan')" id="vfilter-pengayaan" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Pengayaan Fasilitas</button>
+          </div>
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NAHWU ==================== -->
+    <section id="tab-nahwu" class="tab-panel hidden space-y-6">
+      <!-- Kartu Konsep Isim Isyarah -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Kaidah Dasar Bahasa Arab (TP 1.3)</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 mb-2">1. Isim Isyarah (اِسْمُ الْإِشَارَةِ — Kata Tunjuk)</h2>
+        <p class="text-sm text-slate-600 mb-5">
+          Isim isyarah digunakan untuk menunjuk benda atau orang, dan harus menyesuaikan jenis kata benda (<strong>Mudzakkar</strong> / laki-laki atau <strong>Muannats</strong> / perempuan).
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Hadza -->
+          <div class="rounded-2xl p-5 bg-emerald-50/80 border border-emerald-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="arabic-lg text-3xl font-bold text-emerald-900">هَذَا</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-200 text-emerald-950">Ini (Mudzakkar • Dekat)</span>
+            </div>
+            <p class="text-sm text-slate-700 mb-3">
+              Dipakai untuk menunjuk 1 benda/orang <strong>mudzakkar</strong> (umumnya tidak berakhiran <em>ta marbuthah</em> <span class="arabic-text font-bold">ة</span>).
+            </p>
+            <div class="bg-white rounded-xl p-3.5 border border-emerald-100 space-y-1.5">
+              <p class="text-xs font-semibold text-slate-500">Contoh dari teks:</p>
+              <p class="arabic-text text-xl font-bold text-emerald-900">هَذَا مَسْجِدٌ • هَذَا مَلْعَبٌ كَبِيرٌ</p>
+              <p class="text-xs text-slate-600">Artinya: Ini masjid • Ini lapangan yang besar</p>
+            </div>
+          </div>
+
+          <!-- Hadzihi -->
+          <div class="rounded-2xl p-5 bg-amber-50/80 border border-amber-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="arabic-lg text-3xl font-bold text-amber-900">هَذِهِ</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-200 text-amber-950">Ini (Muannats • Dekat)</span>
+            </div>
+            <p class="text-sm text-slate-700 mb-3">
+              Dipakai untuk menunjuk 1 benda/orang <strong>muannats</strong> (umumnya berakhiran huruf <em>ta marbuthah</em> <span class="arabic-text font-bold">ة</span>).
+            </p>
+            <div class="bg-white rounded-xl p-3.5 border border-amber-100 space-y-1.5">
+              <p class="text-xs font-semibold text-slate-500">Contoh dari teks:</p>
+              <p class="arabic-text text-xl font-bold text-amber-900">هَذِهِ مَكْتَبَةٌ • هَذِهِ مَدْرَسَتِي</p>
+              <p class="text-xs text-slate-600">Artinya: Ini perpustakaan • Ini sekolahku</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengayaan Benda Jauh -->
+        <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <div>
+            <span class="font-bold text-slate-800">Pengayaan Kata Tunjuk Jauh ("Itu"):</span>
+            <span class="text-slate-600 ml-1">Gunakan <strong class="arabic-text text-base text-emerald-800">ذَلِكَ</strong> untuk mudzakkar (contoh: <span class="arabic-text font-bold">ذَلِكَ مَعْمَلٌ</span>) dan <strong class="arabic-text text-base text-amber-800">تِلْكَ</strong> untuk muannats (contoh: <span class="arabic-text font-bold">تِلْكَ حَدِيقَةٌ</span>).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Konsep Mubtada' & Khabar -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">2. Mubtada' dan Khabar (اَلْمُبْتَدَأُ وَالْخَبَرُ)</h2>
+        <p class="text-sm text-slate-600 mb-4">
+          Kalimat yang diawali isim disebut <strong>Jumlah Ismiyyah</strong> (kalimat nominal), terdiri atas <strong>Mubtada'</strong> (subjek) dan <strong>Khabar</strong> (predikat). Dalam bahasa Arab, susunan ini tidak memakai kata penghubung <em>"adalah"</em>.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+            <p class="font-bold text-teal-900 text-sm mb-1">اَلْمُبْتَدَأُ (Mubtada' / Subjek)</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Isim di awal kalimat yang menjadi pokok pembicaraan. Berharakat <em>rafa'</em> dan umumnya <em>ma'rifah</em> (diawali <span class="arabic-text font-bold">الـ</span>, kata ganti, atau isim isyarah).
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <p class="font-bold text-amber-900 text-sm mb-1">اَلْخَبَرُ (Khabar / Predikat)</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Isim yang melengkapi mubtada' dan memberi informasi. Berharakat <em>rafa'</em>, umumnya <em>nakirah</em> (bertanwin), dan sesuai jenis mubtada'.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabel Analisis Kalimat Interaktif -->
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h3 class="font-bold text-slate-800 text-base">Tabel Analisis Kalimat Interaktif</h3>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-teal-600 inline-block"></span> Mubtada'</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Khabar</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                <th class="py-3 px-4">Kalimat Lengkap</th>
+                <th class="py-3 px-4">Mubtada' (Subjek)</th>
+                <th class="py-3 px-4">Khabar (Predikat)</th>
+                <th class="py-3 px-4">Terjemahan</th>
+              </tr>
+            </thead>
+            <tbody id="nahwu-table-body" class="divide-y divide-slate-200 text-sm">
+              <!-- Diisi via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KUIS INTERAKTIF ==================== -->
+    <section id="tab-kuis" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Latihan Mandiri & Jujur (TP 1.3)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Kuis Mufradat, Isim Isyarah & Mubtada'-Khabar</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Pilih jawaban yang paling tepat pada ketiga bagian di bawah, lalu klik <strong>Periksa Semua Jawaban</strong>.</p>
+          </div>
+          <div id="quiz-score-badge" class="hidden px-5 py-3 rounded-2xl bg-emerald-900 text-white text-center shadow">
+            <p class="text-xs text-emerald-200">Skor Kamu</p>
+            <p id="quiz-score-text" class="text-2xl font-extrabold text-amber-300">0 / 14</p>
+          </div>
+        </div>
+
+        <form id="quiz-form" class="space-y-8 mt-6">
+          <!-- Bagian A: Pilihan Ganda (5 Soal) -->
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-emerald-900 mb-3 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm">A</span>
+              <span>Pilihan Ganda</span>
+            </h3>
+            <div id="quiz-part-a" class="space-y-4"></div>
+          </div>
+
+          <!-- Bagian B: Lengkapi dengan Hadza / Hadzihi (6 Soal) -->
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-emerald-900 mb-3 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm">B</span>
+              <span>Pilih Isim Isyarah yang Tepat (<span class="arabic-text">هَذَا</span> atau <span class="arabic-text">هَذِهِ</span>)</span>
+            </h3>
+            <div id="quiz-part-b" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <!-- Bagian C: Tentukan Mubtada' & Khabar (3 Soal) -->
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-emerald-900 mb-3 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm">C</span>
+              <span>Identifikasi Mubtada' dan Khabar</span>
+            </h3>
+            <div id="quiz-part-c" class="space-y-4"></div>
+          </div>
+
+          <!-- Tombol Aksi Kuis -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="gradeQuiz()" class="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+              ✅ Periksa Semua Jawaban
+            </button>
+            <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              🔄 Ulangi Kuis
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MUHADATSAH & KITABAH ==================== -->
+    <section id="tab-muhadatsah" class="tab-panel hidden space-y-6">
+      <!-- Simulator Muhadatsah Berpasangan -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Praktik Berbicara Santun (TP 1.4)</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 mb-2">Simulator Muhadatsah (اَلْمُحَادَثَةُ)</h2>
+        <p class="text-sm text-slate-600 mb-5">
+          Sesuaikan nama, jenis kelamin (<em>Mudzakkar/Muannats</em>), asal kota, dan fasilitas sekolah untuk membuat naskah percakapan berpasangan.
+        </p>
+
+        <!-- Form Kustomisasi Dialog -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penutur 1 (Arab/Latin)</label>
+            <input type="text" id="sim-name1" value="بِلَالٌ (Bilal)" oninput="updateMuhadatsah()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Asal Kota Penutur 1</label>
+            <input type="text" id="sim-city1" value="مَلَانْغَ (Malang)" oninput="updateMuhadatsah()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penutur 2 (Arab/Latin)</label>
+            <input type="text" id="sim-name2" value="عَلِيٌّ (Ali)" oninput="updateMuhadatsah()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Asal Kota Penutur 2</label>
+            <input type="text" id="sim-city2" value="سُورَابَايَا (Surabaya)" oninput="updateMuhadatsah()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mode Kata Ganti (Mudzakkar / Muannats)</label>
+            <select id="sim-gender" onchange="updateMuhadatsah()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="m">Mudzakkar (طَالِبٌ / مَا اسْمُكَ؟ / وَأَنْتَ؟)</option>
+              <option value="f">Muannats (طَالِبَةٌ / مَا اسْمُكِ؟ / وَأَنْتِ؟)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Fasilitas Sekolah yang Ditanyakan</label>
+            <select id="sim-facility" onchange="updateMuhadatsah()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="مَعْمَلٌ|m|Laboratorium">هَذَا مَعْمَلٌ (Ini laboratorium)</option>
+              <option value="حَدِيقَةٌ|f|Taman">هَذِهِ حَدِيقَةٌ (Ini taman)</option>
+              <option value="مَقْصِفٌ|m|Kantin">هَذَا مَقْصِفٌ (Ini kantin)</option>
+              <option value="مَكْتَبَةٌ|f|Perpustakaan">هَذِهِ مَكْتَبَةٌ (Ini perpustakaan)</option>
+              <option value="مَسْجِدٌ|m|Masjid">هَذَا مَسْجِدٌ (Ini masjid)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Hasil Naskah Dialog -->
+        <div id="muhadatsah-output" class="space-y-3 bg-emerald-50/50 p-4 sm:p-5 rounded-2xl border border-emerald-200">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Latihan Kitabah & Refleksi -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Kitabah Individu -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Menulis Kalimat Sederhana (TP 1.4)</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5 mb-2">Lembar Kitabah Mandiri</h3>
+            <p class="text-xs text-slate-600 mb-4">
+              Tuliskan 3 kalimat perkenalan diri dan 3 kalimat tentang fasilitas sekolah menggunakan <span class="arabic-text font-bold">هَذَا</span> dan <span class="arabic-text font-bold">هَذِهِ</span>. Gunakan tombol bantu sisip kata Arab di bawah jika mengetik di perangkat tanpa keyboard Arab.
+            </p>
+
+            <!-- Tombol Bantu Sisip Kata Arab -->
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <button type="button" onclick="insertArabicWord('اِسْمِي ')" class="arabic-text px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-sm font-bold">اِسْمِي</button>
+              <button type="button" onclick="insertArabicWord('أَنَا طَالِبٌ ')" class="arabic-text px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-sm font-bold">أَنَا طَالِبٌ</button>
+              <button type="button" onclick="insertArabicWord('أَنَا طَالِبَةٌ ')" class="arabic-text px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-sm font-bold">أَنَا طَالِبَةٌ</button>
+              <button type="button" onclick="insertArabicWord('هَذَا ')" class="arabic-text px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-sm font-bold">هَذَا</button>
+              <button type="button" onclick="insertArabicWord('هَذِهِ ')" class="arabic-text px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold">هَذِهِ</button>
+              <button type="button" onclick="insertArabicWord('مَسْجِدٌ ')" class="arabic-text px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-sm font-bold">مَسْجِدٌ</button>
+              <button type="button" onclick="insertArabicWord('مَكْتَبَةٌ ')" class="arabic-text px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-sm font-bold">مَكْتَبَةٌ</button>
+              <button type="button" onclick="insertArabicWord('نَظِيفَةٌ ')" class="arabic-text px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-sm font-bold">نَظِيفَةٌ</button>
+              <button type="button" onclick="insertArabicWord('جَمِيلٌ ')" class="arabic-text px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-sm font-bold">جَمِيلٌ</button>
+            </div>
+
+            <textarea id="kitabah-textarea" rows="6" dir="rtl" placeholder="اُكْتُبْ هُنَا... (Contoh: اِسْمِي أَحْمَدُ. هَذَا مَسْجِدٌ. هَذِهِ مَكْتَبَةٌ نَظِيفَةٌ.)" class="arabic-text w-full p-4 rounded-2xl border border-slate-300 text-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50/50"></textarea>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="fillSampleKitabah()" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-semibold text-xs transition">
+              ✨ Isi Contoh Jawaban
+            </button>
+            <button type="button" onclick="copyKitabah()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition">
+              📋 Salin Tulisan
+            </button>
+          </div>
+        </div>
+
+        <!-- Refleksi Akhir Pembelajaran -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Penutup & Berkesadaran</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5 mb-2">Refleksi Akhir Pembelajaran</h3>
+            <p class="text-xs text-slate-600 mb-4">
+              Tuliskan refleksi singkatmu setelah mengikuti pembelajaran <em>At-Ta'aruf wa Al-Marafiq Al-Madrasiyyah</em> hari ini.
+            </p>
+
+            <div class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">1. Bagian apa yang paling mudah bagiku hari ini?</label>
+                <input type="text" id="ref-easy" placeholder="Misal: Membedakan penggunaan هَذَا dan هَذِهِ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">2. Bagian apa yang masih perlu kulatih lagi?</label>
+                <input type="text" id="ref-hard" placeholder="Misal: Pelafalan huruf ع dan ط saat membaca teks..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">3. Satu mufradat & kalimat baru yang sudah kuhafal:</label>
+                <input type="text" id="ref-word" placeholder="Misal: مَكْتَبَةٌ — هَذِهِ مَكْتَبَةٌ نَظِيفَةٌ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <p class="text-xs text-slate-500 italic">اَلْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+            <button type="button" onclick="saveReflection()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs sm:text-sm transition">
+              Simpan Refleksi
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: EVALUASI & RUBRIK (TP 1.1 - 1.4) ==================== -->
+    <section id="tab-evaluasi" class="tab-panel hidden space-y-6">
+      <!-- Header & Identitas Peserta Didik -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100 print-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Asesmen Formatif & Sumatif (TP 1.1 – 1.4)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Evaluasi Pembelajaran & Rubrik Unjuk Kerja</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Lengkapi identitas terlebih dahulu, kerjakan evaluasi kognitif, isi rubrik unjuk kerja (guru/sejawat), lalu cetak atau salin laporan hasil belajar.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button type="button" onclick="copyEvalSummary()" class="px-4 py-2.5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold text-xs sm:text-sm transition">
+              📋 Salin Rekap Hasil
+            </button>
+            <button type="button" onclick="printEvalReport()" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm shadow-sm transition">
+              🖨️ Cetak / Simpan PDF Laporan
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Identitas Peserta Didik -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5 bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200/80">
+          <div>
+            <label for="eval-student-name" class="block text-xs font-bold text-emerald-950 mb-1">Nama Lengkap Peserta Didik</label>
+            <input type="text" id="eval-student-name" placeholder="Ketik nama lengkap siswa..." oninput="updateEvalRecap()" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label for="eval-student-class" class="block text-xs font-bold text-emerald-950 mb-1">Kelas</label>
+            <select id="eval-student-class" onchange="updateEvalRecap()" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              <option value="VII-A">Kelas VII-A</option>
+              <option value="VII-B">Kelas VII-B</option>
+              <option value="VII-C">Kelas VII-C</option>
+              <option value="VII-D">Kelas VII-D</option>
+            </select>
+          </div>
+          <div>
+            <label for="eval-date" class="block text-xs font-bold text-emerald-950 mb-1">Tanggal Evaluasi</label>
+            <input type="date" id="eval-date" onchange="updateEvalRecap()" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN 1: EVALUASI KOGNITIF & PEMAHAMAN (10 SOAL KOMPREHENSIF) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Bagian 1 • Asesmen Tertulis</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">Evaluasi Kognitif & Pemahaman (10 Soal TP 1.1 – 1.4)</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Mencakup Qira'ah (tersurat & tersirat), Mufradat inti & pengayaan, Isim Isyarah, Mubtada'-Khabar, dan Muhadatsah.</p>
+          </div>
+          <div id="eval-cog-badge" class="hidden px-4 py-2.5 rounded-2xl bg-emerald-900 text-white text-right shrink-0">
+            <p class="text-[11px] text-emerald-200">Nilai Kognitif</p>
+            <p id="eval-cog-score-top" class="text-xl font-extrabold text-amber-300">0 / 100</p>
+          </div>
+        </div>
+
+        <form id="eval-cognitive-form" class="space-y-4 mt-5">
+          <div id="eval-questions-list" class="space-y-4">
+            <!-- Diisi via JavaScript -->
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 no-print">
+            <button type="button" onclick="gradeComprehensiveEval()" class="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+              🧮 Koreksi & Hitung Skor Evaluasi
+            </button>
+            <button type="button" onclick="resetComprehensiveEval()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              🔄 Reset / Ulangi
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- BAGIAN 2: PENILAIAN UNJUK KERJA (RUBRIK INTERAKTIF GURU & SEJAWAT) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Rubrik A: Qira'ah (TP 1.1) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100 print-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold">Bagian 2A • Rubrik Unjuk Kerja</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-1.5">Rubrik Qira'ah (Membaca Nyaring — TP 1.1)</h3>
+                <p class="text-xs text-slate-600">Penilaian sejawat atau guru saat membaca dialog berharakat.</p>
+              </div>
+              <div class="px-3.5 py-2 rounded-2xl bg-teal-900 text-white text-center shrink-0">
+                <p class="text-[10px] text-teal-200 uppercase">Skor Qira'ah</p>
+                <p id="qiraah-rubric-display" class="text-base font-extrabold text-amber-300">0/16 (0)</p>
+              </div>
+            </div>
+
+            <div id="qiraah-rubric-container" class="space-y-3 mt-4">
+              <!-- Diisi via JavaScript -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Skala: 4 (Sangat Baik) • 3 (Baik) • 2 (Cukup) • 1 (Perlu Bimbingan)</span>
+            <button type="button" onclick="resetRubric('qiraah')" class="text-rose-600 hover:underline font-semibold no-print">Reset</button>
+          </div>
+        </div>
+
+        <!-- Rubrik B: Muhadatsah (TP 1.4) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100 print-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Bagian 2B • Rubrik Unjuk Kerja</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-1.5">Rubrik Muhadatsah (Percakapan — TP 1.4)</h3>
+                <p class="text-xs text-slate-600">Penilaian praktik perkenalan diri & fasilitas sekolah berpasangan.</p>
+              </div>
+              <div class="px-3.5 py-2 rounded-2xl bg-amber-900 text-white text-center shrink-0">
+                <p class="text-[10px] text-amber-200 uppercase">Skor Muhadatsah</p>
+                <p id="muhadatsah-rubric-display" class="text-base font-extrabold text-amber-300">0/12 (0)</p>
+              </div>
+            </div>
+
+            <div id="muhadatsah-rubric-container" class="space-y-3 mt-4">
+              <!-- Diisi via JavaScript -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Skala: 4 (Sangat Baik) • 3 (Baik) • 2 (Cukup) • 1 (Perlu Bimbingan)</span>
+            <button type="button" onclick="resetRubric('muhadatsah')" class="text-rose-600 hover:underline font-semibold no-print">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN 3: REKAPITULASI NILAI AKHIR & LEMBAR REFLEKSI DIRI -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border-2 border-emerald-600/30 print-card space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Bagian 3 • Laporan Capaian & Karakter</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">Rekapitulasi Nilai Akhir & Refleksi Diri (Panca Cinta)</h3>
+          </div>
+          <div class="text-xs text-slate-500 font-medium">
+            SMP Muhammadiyah 1 Surabaya • Fase D (Kelas VII)
+          </div>
+        </div>
+
+        <!-- Kartu Identitas & Ringkasan Nilai -->
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-emerald-950 text-white p-5 sm:p-6 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/15">
+            <div>
+              <p class="text-xs text-amber-300 font-semibold uppercase tracking-wider">Kartu Rekap Hasil Evaluasi Peserta Didik</p>
+              <h4 id="recap-display-name" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Peserta Didik (Belum Diisi)</h4>
+              <p id="recap-display-meta" class="text-xs text-emerald-200 mt-0.5">Kelas VII-A • Tanggal: -</p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-left sm:text-right">
+              <p class="text-[11px] text-emerald-200">Predikat Capaian Akhir</p>
+              <p id="recap-final-predicate" class="text-base sm:text-lg font-extrabold text-amber-300">Menunggu Penilaian</p>
+            </div>
+          </div>
+
+          <!-- 4 Kotak Nilai -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+              <p class="text-xs text-emerald-200">1. Evaluasi Kognitif</p>
+              <p id="recap-score-cog" class="text-2xl font-extrabold text-white mt-1">-</p>
+              <p class="text-[11px] text-emerald-300 mt-0.5">TP 1.1 – 1.4 (Skala 100)</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+              <p class="text-xs text-emerald-200">2. Unjuk Kerja Qira'ah</p>
+              <p id="recap-score-qiraah" class="text-2xl font-extrabold text-white mt-1">-</p>
+              <p class="text-[11px] text-emerald-300 mt-0.5">TP 1.1 (Skor /16 → 100)</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+              <p class="text-xs text-emerald-200">3. Unjuk Kerja Muhadatsah</p>
+              <p id="recap-score-muhadatsah" class="text-2xl font-extrabold text-white mt-1">-</p>
+              <p class="text-[11px] text-emerald-300 mt-0.5">TP 1.4 (Skor /12 → 100)</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-400/20 border border-amber-300/40">
+              <p class="text-xs text-amber-200 font-semibold">Nilai Gabungan Akhir</p>
+              <p id="recap-score-average" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">-</p>
+              <p id="recap-score-note" class="text-[11px] text-amber-100 mt-0.5">Rata-rata komponen dinilai</p>
+            </div>
+          </div>
+
+          <!-- Status Ketuntasan Tujuan Pembelajaran (TP 1.1 - 1.4) -->
+          <div class="mt-5 pt-4 border-t border-white/15">
+            <p class="text-xs font-bold text-emerald-200 uppercase tracking-wider mb-2.5">Status Ketercapaian Tujuan Pembelajaran (KKTP ≥ 75)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-white">TP 1.1 (Qira'ah)</p>
+                  <p class="text-[11px] text-emerald-200">Makhraj & Harakat</p>
+                </div>
+                <span id="status-tp-1" class="px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 font-bold">Belum</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-white">TP 1.2 (Mufradat)</p>
+                  <p class="text-[11px] text-emerald-200">Arti & Pemahaman</p>
+                </div>
+                <span id="status-tp-2" class="px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 font-bold">Belum</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-white">TP 1.3 (Nahwu)</p>
+                  <p class="text-[11px] text-emerald-200">Isyarah & Mubtada'</p>
+                </div>
+                <span id="status-tp-3" class="px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 font-bold">Belum</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-white">TP 1.4 (Muhadatsah)</p>
+                  <p class="text-[11px] text-emerald-200">Dialog & Kitabah</p>
+                </div>
+                <span id="status-tp-4" class="px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 font-bold">Belum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lembar Refleksi Diri & Komitmen Nilai Panca Cinta -->
+        <div class="rounded-2xl bg-slate-50 p-5 border border-slate-200 space-y-4">
+          <h4 class="font-bold text-slate-900 text-base">Lembar Refleksi Diri Peserta Didik & Komitmen Panca Cinta</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="eval-ref-easy" class="block text-xs font-bold text-slate-700 mb-1">1. Materi atau keterampilan apa yang paling mudah kupahami hari ini?</label>
+              <textarea id="eval-ref-easy" rows="2" placeholder="Tuliskan bagian yang paling mudah kamu kuasai..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label for="eval-ref-hard" class="block text-xs font-bold text-slate-700 mb-1">2. Bagian mana yang masih sulit dan akan kupelajari ulang di rumah?</label>
+              <textarea id="eval-ref-hard" rows="2" placeholder="Tuliskan bagian yang masih perlu latihan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Komitmen Pembiasaan Panca Cinta -->
+          <div>
+            <p class="text-xs font-bold text-slate-700 mb-2">3. Komitmen Pembiasaan Nilai Panca Cinta & Karakter Islami (Centang komitmenmu):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">
+                <input type="checkbox" id="commit-salam" class="mt-0.5 rounded text-emerald-700 focus:ring-emerald-500" checked />
+                <span><strong>Cinta Allah & Rasul-Nya:</strong> Membiasakan salam, doa sebelum/sesudah belajar, dan salat berjamaah di masjid sekolah.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">
+                <input type="checkbox" id="commit-santun" class="mt-0.5 rounded text-emerald-700 focus:ring-emerald-500" checked />
+                <span><strong>Cinta Diri & Sesama:</strong> Menyapa teman baru dengan ramah, santun, dan saling menghargai saat diskusi.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer">
+                <input type="checkbox" id="commit-bersih" class="mt-0.5 rounded text-emerald-700 focus:ring-emerald-500" checked />
+                <span><strong>Kebersihan Lingkungan:</strong> Menjaga kebersihan ruang kelas, perpustakaan, dan fasilitas sekolah sebagai bagian dari iman.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+            <p class="text-xs text-slate-500">Pastikan nama dan seluruh bagian telah terisi sebelum menyalin atau mencetak laporan.</p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="copyEvalSummary()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm transition">
+                📋 Salin Rekap Hasil
+              </button>
+              <button type="button" onclick="printEvalReport()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm transition">
+                🖨️ Cetak / Simpan PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-emerald-100 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-medium text-slate-700">Media Pembelajaran Digital Bahasa Arab Kelas VII — SMP Muhammadiyah 1 Surabaya</p>
+      <p>Disusun berdasarkan Perencanaan Pembelajaran Mendalam (Musthofa Haniman, Pa Luqman, Naufal, Valentino)</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPT INTERAKTIF ==================== -->
+  <script>
+    // 1. DATA TEKS PERCAKAPAN (12 BARIS)
+    const dialogData = [
+      { no: 1, speaker: "أَحْمَدُ", speakerId: "Ahmad", arabic: "السَّلَامُ عَلَيْكُمْ، اِسْمِي أَحْمَدُ. مَا اسْمُكَ؟", indo: "Assalamu'alaikum! Nama saya Ahmad. Siapa namamu?" },
+      { no: 2, speaker: "يُوسُفُ", speakerId: "Yusuf", arabic: "وَعَلَيْكُمُ السَّلَامُ، اِسْمِي يُوسُفُ. أَهْلًا وَسَهْلًا.", indo: "Wa'alaikumussalam! Nama saya Yusuf. Selamat datang." },
+      { no: 3, speaker: "أَحْمَدُ", speakerId: "Ahmad", arabic: "أَنَا طَالِبٌ جَدِيدٌ فِي الصَّفِّ السَّابِعِ.", indo: "Saya siswa baru di kelas tujuh." },
+      { no: 4, speaker: "يُوسُفُ", speakerId: "Yusuf", arabic: "أَنَا أَيْضًا طَالِبٌ فِي الصَّفِّ السَّابِعِ. تَفَضَّلْ، هَذِهِ مَدْرَسَتِي.", indo: "Saya juga siswa kelas tujuh. Silakan, ini sekolahku." },
+      { no: 5, speaker: "أَحْمَدُ", speakerId: "Ahmad", arabic: "مَا هَذَا؟", indo: "Apa ini?" },
+      { no: 6, speaker: "يُوسُفُ", speakerId: "Yusuf", arabic: "هَذَا مَسْجِدٌ. نُصَلِّي فِيهِ جَمَاعَةً.", indo: "Ini masjid. Kami salat berjamaah di dalamnya." },
+      { no: 7, speaker: "أَحْمَدُ", speakerId: "Ahmad", arabic: "وَمَا هَذِهِ؟", indo: "Dan apa ini?" },
+      { no: 8, speaker: "يُوسُفُ", speakerId: "Yusuf", arabic: "هَذِهِ مَكْتَبَةٌ. هِيَ نَظِيفَةٌ وَوَاسِعَةٌ.", indo: "Ini perpustakaan. Perpustakaan itu bersih dan luas." },
+      { no: 9, speaker: "أَحْمَدُ", speakerId: "Ahmad", arabic: "هَلْ هَذَا مَلْعَبٌ؟", indo: "Apakah ini lapangan?" },
+      { no: 10, speaker: "يُوسُفُ", speakerId: "Yusuf", arabic: "نَعَمْ، هَذَا مَلْعَبٌ كَبِيرٌ.", indo: "Ya, ini lapangan yang besar." },
+      { no: 11, speaker: "أَحْمَدُ", speakerId: "Ahmad", arabic: "مَدْرَسَتُكُمْ جَمِيلَةٌ وَنَظِيفَةٌ. شُكْرًا يَا يُوسُفُ.", indo: "Sekolah kalian indah dan bersih. Terima kasih, Yusuf." },
+      { no: 12, speaker: "يُوسُفُ", speakerId: "Yusuf", arabic: "عَفْوًا يَا أَحْمَدُ. هَيَّا إِلَى الْفَصْلِ!", indo: "Sama-sama, Ahmad. Ayo ke kelas!" }
+    ];
+
+    // 2. DATA PEMAHAMAN BACAAN (3 TERSURAT + 2 TERSIRAT)
+    const comprehensionData = [
+      {
+        type: "Tersurat",
+        q: "1. مَا اسْمُ الطَّالِبِ الْجَدِيدِ؟ (Siapa nama siswa baru?)",
+        a: "أَحْمَدُ (Ahmad)."
+      },
+      {
+        type: "Tersurat",
+        q: "2. مَاذَا يَفْعَلُ الطُّلَّابُ فِي الْمَسْجِدِ؟ (Apa yang dilakukan para siswa di masjid?)",
+        a: "نُصَلِّي جَمَاعَةً (Mereka melaksanakan salat berjamaah)."
+      },
+      {
+        type: "Tersurat",
+        q: "3. كَيْفَ الْمَكْتَبَةُ؟ (Bagaimana keadaan perpustakaan?)",
+        a: "نَظِيفَةٌ وَوَاسِعَةٌ (Bersih dan luas)."
+      },
+      {
+        type: "Tersirat (AIK)",
+        q: "4. Sikap apa yang ditunjukkan Yusuf kepada teman barunya? Berikan contoh kalimat dari teks.",
+        a: "Ramah dan santun: Yusuf menjawab salam, mengucapkan أَهْلًا وَسَهْلًا (selamat datang) dan تَفَضَّلْ (silakan) kepada teman baru. Selaras dengan akhlak mulia dan adab bergaul."
+      },
+      {
+        type: "Tersirat (AIK)",
+        q: "5. Mengapa Ahmad memuji sekolah sebagai 'indah dan bersih'? Apa kaitannya dengan ajaran Islam tentang kebersihan?",
+        a: "Karena sekolah yang bersih menunjukkan kepedulian warganya; Islam sangat menganjurkan kebersihan (thaharah) sebagai bagian dari iman serta menjaga lingkungan belajar tetap nyaman."
+      }
+    ];
+
+    // 3. DATA MUFRADAT (23 INTI + 10 PENGAYAAN)
+    const vocabData = [
+      // Inti (23)
+      { arabic: "اِسْمٌ", meaning: "Nama", cat: "inti", gender: "Mudzakkar (هَذَا)", note: "Contoh: اِسْمِي أَحْمَدُ" },
+      { arabic: "طَالِبٌ", meaning: "Siswa (laki-laki)", cat: "inti", gender: "Mudzakkar (هَذَا)", note: "Untuk siswi: طَالِبَةٌ" },
+      { arabic: "جَدِيدٌ", meaning: "Baru", cat: "inti", gender: "Kata Sifat (Mudzakkar)", note: "Muannats: جَدِيدَةٌ" },
+      { arabic: "الصَّفُّ السَّابِعُ", meaning: "Kelas tujuh", cat: "inti", gender: "Keterangan Kelas", note: "فِي الصَّفِّ السَّابِعِ" },
+      { arabic: "أَيْضًا", meaning: "Juga", cat: "inti", gender: "Kata Keterangan", note: "أَنَا طَالِبٌ أَيْضًا" },
+      { arabic: "أَهْلًا وَسَهْلًا", meaning: "Selamat datang", cat: "inti", gender: "Ungkapan Sapaan", note: "Sapaan ramah menyambut tamu/teman" },
+      { arabic: "تَفَضَّلْ", meaning: "Silakan", cat: "inti", gender: "Ungkapan Santun", note: "Untuk perempuan: تَفَضَّلِي" },
+      { arabic: "مَدْرَسَةٌ", meaning: "Sekolah", cat: "inti", gender: "Muannats (هَذِهِ)", note: "Diakhiri ta marbuthah (ة)" },
+      { arabic: "مَسْجِدٌ", meaning: "Masjid", cat: "inti", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا مَسْجِدٌ" },
+      { arabic: "مَكْتَبَةٌ", meaning: "Perpustakaan", cat: "inti", gender: "Muannats (هَذِهِ)", note: "Contoh: هَذِهِ مَكْتَبَةٌ" },
+      { arabic: "مَلْعَبٌ", meaning: "Lapangan", cat: "inti", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا مَلْعَبٌ كَبِيرٌ" },
+      { arabic: "نَظِيفٌ", meaning: "Bersih", cat: "inti", gender: "Kata Sifat (Mudzakkar)", note: "Muannats: نَظِيفَةٌ" },
+      { arabic: "وَاسِعٌ", meaning: "Luas", cat: "inti", gender: "Kata Sifat (Mudzakkar)", note: "Muannats: وَاسِعَةٌ" },
+      { arabic: "كَبِيرٌ", meaning: "Besar", cat: "inti", gender: "Kata Sifat (Mudzakkar)", note: "Muannats: كَبِيرَةٌ" },
+      { arabic: "جَمِيلٌ", meaning: "Indah / Bagus", cat: "inti", gender: "Kata Sifat (Mudzakkar)", note: "Muannats: جَمِيلَةٌ" },
+      { arabic: "جَمَاعَةً", meaning: "Berjamaah", cat: "inti", gender: "Keterangan Cara", note: "نُصَلِّي فِيهِ جَمَاعَةً" },
+      { arabic: "شُكْرًا", meaning: "Terima kasih", cat: "inti", gender: "Ungkapan Santun", note: "Dijawab dengan عَفْوًا" },
+      { arabic: "عَفْوًا", meaning: "Sama-sama", cat: "inti", gender: "Ungkapan Santun", note: "Jawaban untuk شُكْرًا" },
+      { arabic: "هَيَّا", meaning: "Ayo / Mari", cat: "inti", gender: "Kata Ajakan", note: "هَيَّا إِلَى الْفَصْلِ!" },
+      { arabic: "مَا", meaning: "Apa", cat: "inti", gender: "Kata Tanya", note: "مَا هَذَا؟ / مَا هَذِهِ؟" },
+      { arabic: "هَلْ", meaning: "Apakah", cat: "inti", gender: "Kata Tanya", note: "Dijawab نَعَمْ atau لَا" },
+      { arabic: "نَعَمْ", meaning: "Ya", cat: "inti", gender: "Kata Jawaban", note: "Lawan katanya: لَا (Tidak)" },
+      { arabic: "فَصْلٌ", meaning: "Ruang kelas", cat: "inti", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا فَصْلٌ" },
+      // Pengayaan (10)
+      { arabic: "مَعْمَلٌ", meaning: "Laboratorium", cat: "pengayaan", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا مَعْمَلٌ" },
+      { arabic: "مَقْصِفٌ", meaning: "Kantin", cat: "pengayaan", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا مَقْصِفٌ" },
+      { arabic: "مَكْتَبٌ", meaning: "Kantor", cat: "pengayaan", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا مَكْتَبٌ" },
+      { arabic: "حَدِيقَةٌ", meaning: "Taman", cat: "pengayaan", gender: "Muannats (هَذِهِ)", note: "Contoh: هَذِهِ حَدِيقَةٌ" },
+      { arabic: "قَاعَةٌ", meaning: "Aula", cat: "pengayaan", gender: "Muannats (هَذِهِ)", note: "Contoh: هَذِهِ قَاعَةٌ" },
+      { arabic: "غُرْفَةُ الْمُعَلِّمِينَ", meaning: "Ruang guru", cat: "pengayaan", gender: "Muannats (هَذِهِ)", note: "Contoh: هَذِهِ غُرْفَةُ الْمُعَلِّمِينَ" },
+      { arabic: "سَبُّورَةٌ", meaning: "Papan tulis", cat: "pengayaan", gender: "Muannats (هَذِهِ)", note: "Contoh: هَذِهِ سَبُّورَةٌ" },
+      { arabic: "مُصَلًّى", meaning: "Musala", cat: "pengayaan", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا مُصَلًّى" },
+      { arabic: "سَاحَةٌ", meaning: "Halaman", cat: "pengayaan", gender: "Muannats (هَذِهِ)", note: "Contoh: هَذِهِ سَاحَةٌ" },
+      { arabic: "حَمَّامٌ", meaning: "Toilet / Kamar mandi", cat: "pengayaan", gender: "Mudzakkar (هَذَا)", note: "Contoh: هَذَا حَمَّامٌ" }
+    ];
+
+    // 4. DATA TABEL NAHWU
+    const nahwuExamples = [
+      { sentence: "هَذَا مَسْجِدٌ", mubtada: "هَذَا", khabar: "مَسْجِدٌ", meaning: "Ini masjid." },
+      { sentence: "هَذِهِ مَكْتَبَةٌ", mubtada: "هَذِهِ", khabar: "مَكْتَبَةٌ", meaning: "Ini perpustakaan." },
+      { sentence: "أَنَا طَالِبٌ جَدِيدٌ", mubtada: "أَنَا", khabar: "طَالِبٌ جَدِيدٌ", meaning: "Saya siswa baru." },
+      { sentence: "هِيَ نَظِيفَةٌ وَوَاسِعَةٌ", mubtada: "هِيَ", khabar: "نَظِيفَةٌ وَوَاسِعَةٌ", meaning: "Ia (perpustakaan) bersih dan luas." },
+      { sentence: "مَدْرَسَتُكُمْ جَمِيلَةٌ", mubtada: "مَدْرَسَتُكُمْ", khabar: "جَمِيلَةٌ", meaning: "Sekolah kalian indah." }
+    ];
+
+    // 5. DATA KUIS INTERAKTIF
+    const quizPartAData = [
+      {
+        id: "qa1",
+        q: "1. Arti mufradat <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>مَكْتَبَةٌ</span> adalah ...",
+        options: ["a. Masjid", "b. Perpustakaan", "c. Lapangan", "d. Kelas"],
+        answer: 1
+      },
+      {
+        id: "qa2",
+        q: "2. Isim isyarah yang tepat untuk <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>مَكْتَبَةٌ</span> adalah ...",
+        options: ["a. هَذَا", "b. هَذِهِ", "c. هُوَ", "d. هِيَ"],
+        answer: 1
+      },
+      {
+        id: "qa3",
+        q: "3. Pada kalimat <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>هَذَا مَلْعَبٌ كَبِيرٌ</span>, yang berkedudukan sebagai <em>mubtada'</em> adalah ...",
+        options: ["a. هَذَا", "b. مَلْعَبٌ", "c. كَبِيرٌ", "d. مَلْعَبٌ كَبِيرٌ"],
+        answer: 0
+      },
+      {
+        id: "qa4",
+        q: "4. Arti ungkapan <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>هَيَّا إِلَى الْفَصْلِ</span> adalah ...",
+        options: ["a. Selamat datang", "b. Ayo ke kelas", "c. Terima kasih", "d. Sama-sama"],
+        answer: 1
+      },
+      {
+        id: "qa5",
+        q: "5. Jawaban yang tepat untuk pertanyaan <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>هَلْ هَذَا مَسْجِدٌ؟</span> adalah ...",
+        options: ["a. أَهْلًا وَسَهْلًا", "b. نَعَمْ، هَذَا مَسْجِدٌ", "c. اِسْمِي أَحْمَدُ", "d. عَفْوًا"],
+        answer: 1
+      }
+    ];
+
+    const quizPartBData = [
+      { id: "qb1", word: "فَصْلٌ", hint: "ruang kelas", answer: "هَذَا" },
+      { id: "qb2", word: "حَدِيقَةٌ", hint: "taman", answer: "هَذِهِ" },
+      { id: "qb3", word: "مَقْصِفٌ", hint: "kantin", answer: "هَذَا" },
+      { id: "qb4", word: "سَبُّورَةٌ", hint: "papan tulis", answer: "هَذِهِ" },
+      { id: "qb5", word: "مَسْجِدٌ", hint: "masjid", answer: "هَذَا" },
+      { id: "qb6", word: "مَكْتَبَةٌ", hint: "perpustakaan", answer: "هَذِهِ" }
+    ];
+
+    const quizPartCData = [
+      {
+        id: "qc1",
+        sentence: "هَذِهِ مَدْرَسَةٌ",
+        options: [
+          "Mubtada': هَذِهِ | Khabar: مَدْرَسَةٌ",
+          "Mubtada': مَدْرَسَةٌ | Khabar: هَذِهِ"
+        ],
+        answer: 0
+      },
+      {
+        id: "qc2",
+        sentence: "أَنَا طَالِبٌ",
+        options: [
+          "Mubtada': طَالِبٌ | Khabar: أَنَا",
+          "Mubtada': أَنَا | Khabar: طَالِبٌ"
+        ],
+        answer: 1
+      },
+      {
+        id: "qc3",
+        sentence: "الْمَسْجِدُ نَظِيفٌ",
+        options: [
+          "Mubtada': الْمَسْجِدُ | Khabar: نَظِيفٌ",
+          "Mubtada': نَظِيفٌ | Khabar: الْمَسْجِدُ"
+        ],
+        answer: 0
+      }
+    ];
+
+    // ==================== FUNGSI NOTIFIKASI & MODAL ====================
+    let toastTimeout;
+    function showToast(msg, icon = "✦") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3800);
+    }
+
+    function toggleModal(modalId, show) {
+      const modal = document.getElementById(modalId);
+      if (show) modal.classList.remove("hidden");
+      else modal.classList.add("hidden");
+    }
+
+    // ==================== FUNGSI AUDIO TTS ARAB ====================
+    function speakArabic(text) {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showToast("Browser tidak mendukung audio TTS. Silakan baca perlahan sesuai harakat & makhraj ع، ط، ظ.", "🔊");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "ar-SA";
+        utterance.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices();
+        const arabicVoice = voices.find(v => v.lang.includes("ar"));
+        if (arabicVoice) {
+          utterance.voice = arabicVoice;
+        }
+        utterance.onerror = () => {
+          showToast("Suara Arab perangkat belum aktif. Perhatikan panjang-pendek harakat dan makhraj ع، ط، ظ.", "ℹ️");
+        };
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        showToast("Melafalkan teks Arab. Perhatikan makhraj ع، ط، ظ.", "🔊");
+      }
+    }
+
+    // ==================== NAVIGASI TAB ====================
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("bg-white", "text-emerald-900", "shadow");
+        btn.classList.add("text-emerald-100", "hover:bg-white/10");
+      });
+
+      const activeBtn = document.getElementById("btn-" + tabId);
+      activeBtn.classList.remove("text-emerald-100", "hover:bg-white/10");
+      activeBtn.classList.add("bg-white", "text-emerald-900", "shadow");
+    }
+
+    // ==================== RENDER TAB 1: QIRA'AH ====================
+    let allTranslationsShown = false;
+
+    function renderDialog() {
+      const container = document.getElementById("dialog-container");
+      container.innerHTML = dialogData.map((item, idx) => {
+        const isAhmad = item.speakerId === "Ahmad";
+        return `
+          <div id="dialog-row-${idx}" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border ${isAhmad ? 'border-emerald-200/80' : 'border-teal-200/80'} transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full ${isAhmad ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'} font-bold text-xs flex items-center justify-center shrink-0">
+                  ${item.no}
+                </span>
+                <span class="px-3 py-1 rounded-xl text-xs font-bold ${isAhmad ? 'bg-emerald-800 text-white' : 'bg-teal-700 text-white'}">
+                  <span class="arabic-text text-sm mr-1">${item.speaker}</span> (${item.speakerId})
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="speakArabic('${item.arabic.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 text-xs font-semibold transition">
+                  🔊 Dengarkan
+                </button>
+                <button onclick="toggleSingleTranslation(${idx})" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold border border-amber-200 transition">
+                  Terjemah
+                </button>
+              </div>
+            </div>
+
+            <p class="arabic-lg text-2xl sm:text-3xl font-bold text-slate-900 mt-3 text-right">
+              ${item.arabic}
+            </p>
+
+            <div id="trans-${idx}" class="hidden mt-3 pt-2.5 border-t border-slate-100 text-sm text-emerald-900 font-medium bg-emerald-50/60 px-3.5 py-2 rounded-xl">
+              🇮🇩 ${item.indo}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleSingleTranslation(idx) {
+      const el = document.getElementById(`trans-${idx}`);
+      el.classList.toggle("hidden");
+    }
+
+    function toggleAllTranslations() {
+      allTranslationsShown = !allTranslationsShown;
+      dialogData.forEach((_, idx) => {
+        const el = document.getElementById(`trans-${idx}`);
+        if (allTranslationsShown) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      });
+      document.getElementById("btn-toggle-all-trans").textContent = allTranslationsShown
+        ? "🙈 Sembunyikan Terjemahan"
+        : "👁️ Tampilkan Semua Terjemahan";
+    }
+
+    function playFullDialog() {
+      const fullText = dialogData.map(d => d.arabic).join(" ");
+      speakArabic(fullText);
+      showToast("Memutar bacaan dialog penuh Ahmad & Yusuf...", "▶️");
+    }
+
+    function renderComprehension() {
+      const container = document.getElementById("comprehension-container");
+      container.innerHTML = comprehensionData.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold ${item.type === 'Tersurat' ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-900'} mb-1.5">
+                ${item.type}
+              </span>
+              <p class="text-sm sm:text-base font-semibold text-slate-800">${item.q}</p>
+            </div>
+            <button onclick="document.getElementById('comp-ans-${idx}').classList.toggle('hidden')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold transition">
+              Lihat Kunci
+            </button>
+          </div>
+          <div id="comp-ans-${idx}" class="hidden mt-3 p-3 rounded-xl bg-emerald-100/70 text-emerald-950 text-xs sm:text-sm font-medium">
+            <strong>Kunci Jawaban:</strong> ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== RENDER TAB 2: MUFRADAT & FLASHCARD ====================
+    let filteredFlashcards = [...vocabData];
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+
+    function updateFlashcardUI() {
+      const card = filteredFlashcards[currentCardIndex];
+      const inner = document.getElementById("flashcard-inner");
+      isCardFlipped = false;
+      inner.classList.remove("rotate-y-180");
+
+      document.getElementById("fc-badge-cat").textContent = card.cat === "inti" ? "Kosakata Inti" : "Pengayaan Fasilitas";
+      document.getElementById("fc-counter").textContent = `${currentCardIndex + 1} / ${filteredFlashcards.length}`;
+      document.getElementById("fc-arabic").textContent = card.arabic;
+      document.getElementById("fc-gender-badge").textContent = card.gender;
+      document.getElementById("fc-meaning").textContent = card.meaning;
+      document.getElementById("fc-arabic-small").textContent = card.arabic;
+      document.getElementById("fc-note").textContent = card.note;
+    }
+
+    function flipCard() {
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById("flashcard-inner");
+      if (isCardFlipped) inner.classList.add("rotate-y-180");
+      else inner.classList.remove("rotate-y-180");
+    }
+
+    function nextCard() {
+      currentCardIndex = (currentCardIndex + 1) % filteredFlashcards.length;
+      updateFlashcardUI();
+    }
+
+    function prevCard() {
+      currentCardIndex = (currentCardIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+      updateFlashcardUI();
+    }
+
+    function shuffleCard() {
+      currentCardIndex = Math.floor(Math.random() * filteredFlashcards.length);
+      updateFlashcardUI();
+    }
+
+    function filterFlashcards() {
+      const val = document.getElementById("flashcard-filter").value;
+      filteredFlashcards = val === "all" ? [...vocabData] : vocabData.filter(v => v.cat === val);
+      currentCardIndex = 0;
+      updateFlashcardUI();
+    }
+
+    function speakCurrentFlashcard() {
+      const card = filteredFlashcards[currentCardIndex];
+      speakArabic(card.arabic);
+    }
+
+    function renderVocabGrid(filter = "all") {
+      const list = filter === "all" ? vocabData : vocabData.filter(v => v.cat === filter);
+      const grid = document.getElementById("vocab-grid");
+      grid.innerHTML = list.map(item => `
+        <div class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${item.cat === 'inti' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+              ${item.gender}
+            </span>
+            <button onclick="speakArabic('${item.arabic.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-white hover:bg-emerald-100 text-slate-600 hover:text-emerald-900 border border-slate-200 text-xs transition" title="Dengarkan">
+              🔊
+            </button>
+          </div>
+          <div class="my-2 text-right">
+            <p class="arabic-lg text-2xl sm:text-3xl font-bold text-slate-900">${item.arabic}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70">
+            <p class="font-bold text-sm text-emerald-900">${item.meaning}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${item.note}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setVocabFilter(filter) {
+      document.querySelectorAll(".vfilter-btn").forEach(btn => {
+        btn.classList.remove("bg-emerald-700", "text-white");
+        btn.classList.add("bg-slate-100", "text-slate-700");
+      });
+      const active = document.getElementById("vfilter-" + filter);
+      active.classList.remove("bg-slate-100", "text-slate-700");
+      active.classList.add("bg-emerald-700", "text-white");
+      renderVocabGrid(filter);
+    }
+
+    // ==================== RENDER TAB 3: NAHWU ====================
+    function renderNahwuTable() {
+      const tbody = document.getElementById("nahwu-table-body");
+      tbody.innerHTML = nahwuExamples.map((row, idx) => `
+        <tr onclick="highlightNahwuRow(${idx})" class="hover:bg-emerald-50/60 cursor-pointer transition">
+          <td class="py-3.5 px-4">
+            <span class="arabic-text text-xl sm:text-2xl font-bold">
+              <span class="text-teal-700 underline decoration-teal-400 decoration-2 underline-offset-8">${row.mubtada}</span>
+              <span class="text-amber-700 underline decoration-amber-400 decoration-2 underline-offset-8 ml-1">${row.khabar}</span>
+            </span>
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="arabic-text text-lg font-bold px-3 py-1 rounded-xl bg-teal-100 text-teal-900 inline-block">${row.mubtada}</span>
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="arabic-text text-lg font-bold px-3 py-1 rounded-xl bg-amber-100 text-amber-900 inline-block">${row.khabar}</span>
+          </td>
+          <td class="py-3.5 px-4 text-slate-700 font-medium">${row.meaning}</td>
+        </tr>
+      `).join("");
+    }
+
+    function highlightNahwuRow(idx) {
+      const r = nahwuExamples[idx];
+      speakArabic(r.sentence);
+      showToast(`Analisis: "${r.mubtada}" adalah Mubtada', dan "${r.khabar}" adalah Khabar.`, "🧩");
+    }
+
+    // ==================== RENDER TAB 4: KUIS INTERAKTIF ====================
+    function renderQuiz() {
+      // Bagian A
+      document.getElementById("quiz-part-a").innerHTML = quizPartAData.map((q) => `
+        <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer text-sm">
+                <input type="radio" name="${q.id}" value="${oIdx}" class="text-emerald-700 focus:ring-emerald-500" />
+                <span class="arabic-text text-base font-medium">${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <p id="fb-${q.id}" class="hidden mt-2.5 text-xs font-bold"></p>
+        </div>
+      `).join("");
+
+      // Bagian B
+      document.getElementById("quiz-part-b").innerHTML = quizPartBData.map((q, idx) => `
+        <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-slate-400">${idx + 1}.</span>
+            <span class="arabic-text text-2xl font-bold text-slate-900 ml-1">${q.word}</span>
+            <span class="text-xs text-slate-500 block">(${q.hint})</span>
+            <p id="fb-${q.id}" class="hidden mt-1 text-xs font-bold"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="${q.id}" value="هَذَا" class="peer sr-only" />
+              <span class="arabic-text text-lg font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-300 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:border-emerald-700 inline-block transition">
+                هَذَا
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="${q.id}" value="هَذِهِ" class="peer sr-only" />
+              <span class="arabic-text text-lg font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-300 peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 inline-block transition">
+                هَذِهِ
+              </span>
+            </label>
+          </div>
+        </div>
+      `).join("");
+
+      // Bagian C
+      document.getElementById("quiz-part-c").innerHTML = quizPartCData.map((q, idx) => `
+        <div id="card-${q.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="text-sm font-semibold text-slate-800 mb-2">
+            ${idx + 1}. Tentukan Mubtada' dan Khabar pada kalimat:
+            <span class="arabic-text text-2xl font-bold text-emerald-900 ml-2">${q.sentence}</span>
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer text-xs sm:text-sm font-medium">
+                <input type="radio" name="${q.id}" value="${oIdx}" class="text-emerald-700 focus:ring-emerald-500" />
+                <span class="arabic-text text-base">${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <p id="fb-${q.id}" class="hidden mt-2 text-xs font-bold"></p>
+        </div>
+      `).join("");
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = quizPartAData.length + quizPartBData.length + quizPartCData.length;
+
+      // Nilai Bagian A
+      quizPartAData.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById(`card-${q.id}`);
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.classList.remove("hidden");
+        if (selected && parseInt(selected.value) === q.answer) {
+          score++;
+          card.className = "p-4 rounded-2xl bg-emerald-50 border border-emerald-400";
+          fb.className = "mt-2.5 text-xs font-bold text-emerald-800";
+          fb.textContent = "✓ Benar! Mumtaz.";
+        } else {
+          card.className = "p-4 rounded-2xl bg-rose-50 border border-rose-300";
+          fb.className = "mt-2.5 text-xs font-bold text-rose-700";
+          fb.textContent = `✕ Kurang tepat. Jawaban benar: ${q.options[q.answer]}`;
+        }
+      });
+
+      // Nilai Bagian B
+      quizPartBData.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById(`card-${q.id}`);
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.classList.remove("hidden");
+        if (selected && selected.value === q.answer) {
+          score++;
+          card.className = "p-4 rounded-2xl bg-emerald-50 border border-emerald-400 flex items-center justify-between gap-3";
+          fb.className = "mt-1 text-xs font-bold text-emerald-800";
+          fb.textContent = "✓ Tepat!";
+        } else {
+          card.className = "p-4 rounded-2xl bg-rose-50 border border-rose-300 flex items-center justify-between gap-3";
+          fb.className = "mt-1 text-xs font-bold text-rose-700";
+          fb.textContent = `✕ Seharusnya: ${q.answer}`;
+        }
+      });
+
+      // Nilai Bagian C
+      quizPartCData.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById(`card-${q.id}`);
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.classList.remove("hidden");
+        if (selected && parseInt(selected.value) === q.answer) {
+          score++;
+          card.className = "p-4 rounded-2xl bg-emerald-50 border border-emerald-400";
+          fb.className = "mt-2 text-xs font-bold text-emerald-800";
+          fb.textContent = "✓ Analisis tepat!";
+        } else {
+          card.className = "p-4 rounded-2xl bg-rose-50 border border-rose-300";
+          fb.className = "mt-2 text-xs font-bold text-rose-700";
+          fb.textContent = `✕ Jawaban benar: ${q.options[q.answer]}`;
+        }
+      });
+
+      const badge = document.getElementById("quiz-score-badge");
+      badge.classList.remove("hidden");
+      document.getElementById("quiz-score-text").textContent = `${score} / ${total}`;
+      showToast(`Kuis selesai! Skor kamu ${score} dari ${total} soal.`, "🏆");
+    }
+
+    function resetQuiz() {
+      document.getElementById("quiz-form").reset();
+      document.getElementById("quiz-score-badge").classList.add("hidden");
+      renderQuiz();
+      showToast("Kuis telah diatur ulang.", "🔄");
+    }
+
+    // ==================== RENDER TAB 5: MUHADATSAH & KITABAH ====================
+    function updateMuhadatsah() {
+      const name1 = document.getElementById("sim-name1").value.trim() || "بِلَالٌ";
+      const city1 = document.getElementById("sim-city1").value.trim() || "مَلَانْغَ";
+      const name2 = document.getElementById("sim-name2").value.trim() || "عَلِيٌّ";
+      const city2 = document.getElementById("sim-city2").value.trim() || "سُورَابَايَا";
+      const gender = document.getElementById("sim-gender").value;
+      const facilityRaw = document.getElementById("sim-facility").value.split("|");
+      const facArabic = facilityRaw[0];
+      const facGender = facilityRaw[1];
+      const facIndo = facilityRaw[2];
+
+      const askName = gender === "m" ? "مَا اسْمُكَ؟" : "مَا اسْمُكِ؟";
+      const studentWord = gender === "m" ? "طَالِبٌ" : "طَالِبَةٌ";
+      const askYou = gender === "m" ? "وَأَنْتَ؟" : "وَأَنْتِ؟";
+      const askWhat = facGender === "m" ? "مَا هَذَا؟" : "مَا هَذِهِ؟";
+      const ansThis = facGender === "m" ? `هَذَا ${facArabic}.` : `هَذِهِ ${facArabic}.`;
+
+      const lines = [
+        {
+          role: "Penutur 1",
+          ar: `السَّلَامُ عَلَيْكُمْ. اِسْمِي ${name1}. ${askName}`,
+          id: `Assalamu'alaikum. Nama saya ${name1}. Siapa namamu?`
+        },
+        {
+          role: "Penutur 2",
+          ar: `وَعَلَيْكُمُ السَّلَامُ. اِسْمِي ${name2}. وَمَا اسْمُكَ؟`,
+          id: `Wa'alaikumussalam. Nama saya ${name2}.`
+        },
+        {
+          role: "Penutur 1",
+          ar: `أَنَا ${studentWord} فِي الصَّفِّ السَّابِعِ. أَنَا مِنْ ${city1}. ${askYou}`,
+          id: `Saya siswa/i kelas tujuh dari ${city1}. Kamu?`
+        },
+        {
+          role: "Penutur 2",
+          ar: `أَنَا ${studentWord} فِي الصَّفِّ السَّابِعِ أَيْضًا. أَنَا مِنْ ${city2}. أَهْلًا وَسَهْلًا!`,
+          id: `Saya juga siswa/i kelas tujuh, dari ${city2}. Selamat datang!`
+        },
+        {
+          role: "Penutur 1",
+          ar: `${askWhat}`,
+          id: `Apa ini?`
+        },
+        {
+          role: "Penutur 2",
+          ar: `${ansThis} تَفَضَّلْ، هَيَّا إِلَى الْفَصْلِ!`,
+          id: `Ini ${facIndo.toLowerCase()}. Silakan, ayo ke kelas!`
+        }
+      ];
+
+      document.getElementById("muhadatsah-output").innerHTML = lines.map((l, idx) => `
+        <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold ${idx % 2 === 0 ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+              ${l.role}
+            </span>
+            <p class="arabic-lg text-xl sm:text-2xl font-bold text-slate-900">${l.ar}</p>
+            <p class="text-xs text-slate-500">${l.id}</p>
+          </div>
+          <button onclick="speakArabic('${l.ar.replace(/'/g, "\\'")}')" class="self-end sm:self-center shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-semibold transition">
+            🔊 Lafalkan
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function insertArabicWord(word) {
+      const ta = document.getElementById("kitabah-textarea");
+      ta.value += word;
+      ta.focus();
+    }
+
+    function fillSampleKitabah() {
+      const sample = [
+        "١. اِسْمِي أَحْمَدُ.",
+        "٢. أَنَا طَالِبٌ فِي الصَّفِّ السَّابِعِ.",
+        "٣. أَنَا مِنْ سُورَابَايَا.",
+        "٤. هَذَا مَسْجِدٌ كَبِيرٌ.",
+        "٥. هَذِهِ مَكْتَبَةٌ نَظِيفَةٌ.",
+        "٦. هَذَا مَلْعَبٌ وَاسِعٌ."
+      ].join("\n");
+      document.getElementById("kitabah-textarea").value = sample;
+      showToast("Contoh 6 kalimat kitabah telah diisi.", "✨");
+    }
+
+    function copyKitabah() {
+      const ta = document.getElementById("kitabah-textarea");
+      if (!ta.value.trim()) {
+        showToast("Tuliskan kalimatmu terlebih dahulu sebelum menyalin.", "ℹ️");
+        return;
+      }
+      ta.select();
+      document.execCommand("copy");
+      showToast("Tulisan kitabah berhasil disalin ke papan klip!", "📋");
+    }
+
+    function saveReflection() {
+      const easy = document.getElementById("ref-easy").value.trim();
+      const hard = document.getElementById("ref-hard").value.trim();
+      const word = document.getElementById("ref-word").value.trim();
+      if (!easy && !hard && !word) {
+        showToast("Silakan isi minimal satu kolom refleksi terlebih dahulu.", "✍️");
+        return;
+      }
+      showToast("Alhamdulillah, refleksi belajarmu hari ini tercatat!", "🤲");
+    }
+
+    // ==================== DATA & LOGIKA TAB 6: EVALUASI & RUBRIK ====================
+    const comprehensiveEvalData = [
+      {
+        id: "ev1",
+        tp: "TP 1.1 & 1.2 (Qira'ah Tersurat)",
+        q: "1. Berdasarkan teks percakapan Ahmad dan Yusuf, di kelas berapakah Ahmad bersekolah?",
+        options: [
+          "a. الصَّفُّ السَّادِسُ (Kelas enam)",
+          "b. الصَّفُّ السَّابِعُ (Kelas tujuh)",
+          "c. الصَّفُّ الثَّامِنُ (Kelas delapan)",
+          "d. الصَّفُّ التَّاسِعُ (Kelas sembilan)"
+        ],
+        answer: 1,
+        explanation: "Pada baris ke-3 teks, Ahmad berkata: أَنَا طَالِبٌ جَدِيدٌ فِي الصَّفِّ السَّابِعِ (Saya siswa baru di kelas tujuh)."
+      },
+      {
+        id: "ev2",
+        tp: "TP 1.2 (Pemahaman Tersirat & AIK)",
+        q: "2. Dalam dialog, Yusuf menyambut Ahmad dengan ucapan <span class='arabic-text text-lg font-bold text-emerald-900'>أَهْلًا وَسَهْلًا</span> dan <span class='arabic-text text-lg font-bold text-emerald-900'>تَفَضَّلْ</span>. Nilai karakter yang tercermin adalah ...",
+        options: [
+          "a. Sikap ramah, santun, dan memuliakan teman baru",
+          "b. Sikap tergesa-gesa menuju ruang kelas",
+          "c. Kebiasaan berolahraga di lapangan luas",
+          "d. Kedisiplinan membaca buku di perpustakaan"
+        ],
+        answer: 0,
+        explanation: "Ucapan أَهْلًا وَسَهْلًا (selamat datang) dan تَفَضَّلْ (silakan) mencerminkan adab Islami yang ramah dan santun terhadap sesama."
+      },
+      {
+        id: "ev3",
+        tp: "TP 1.2 (Mufradat Inti)",
+        q: "3. Arti kalimat <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>هَذِهِ مَكْتَبَةٌ، هِيَ نَظِيفَةٌ وَوَاسِعَةٌ</span> adalah ...",
+        options: [
+          "a. Ini kantin, kantin itu bersih dan kecil",
+          "b. Ini masjid, masjid itu indah dan besar",
+          "c. Ini perpustakaan, perpustakaan itu bersih dan luas",
+          "d. Ini sekolah, sekolah itu baru dan indah"
+        ],
+        answer: 2,
+        explanation: "مَكْتَبَةٌ = perpustakaan, نَظِيفَةٌ = bersih, dan وَاسِعَةٌ = luas."
+      },
+      {
+        id: "ev4",
+        tp: "TP 1.2 (Mufradat Pengayaan)",
+        q: "4. Kosakata bahasa Arab untuk fasilitas sekolah <strong>'Laboratorium'</strong> dan <strong>'Ruang Guru'</strong> secara berurutan adalah ...",
+        options: [
+          "a. مَقْصِفٌ dan قَاعَةٌ",
+          "b. مَعْمَلٌ dan غُرْفَةُ الْمُعَلِّمِينَ",
+          "c. مَكْتَبٌ dan سَاحَةٌ",
+          "d. حَدِيقَةٌ dan مُصَلًّى"
+        ],
+        answer: 1,
+        explanation: "مَعْمَلٌ berarti laboratorium dan غُرْفَةُ الْمُعَلِّمِينَ berarti ruang guru."
+      },
+      {
+        id: "ev5",
+        tp: "TP 1.3 (Isim Isyarah Dekat)",
+        q: "5. Pasangan <em>Isim Isyarah</em> (<span class='arabic-text font-bold'>هَذَا / هَذِهِ</span>) yang tepat untuk kata <span class='arabic-text text-lg font-bold text-emerald-900'>مَلْعَبٌ</span> dan <span class='arabic-text text-lg font-bold text-emerald-900'>حَدِيقَةٌ</span> adalah ...",
+        options: [
+          "a. هَذِهِ مَلْعَبٌ dan هَذَا حَدِيقَةٌ",
+          "b. هَذِهِ مَلْعَبٌ dan هَذِهِ حَدِيقَةٌ",
+          "c. هَذَا مَلْعَبٌ dan هَذَا حَدِيقَةٌ",
+          "d. هَذَا مَلْعَبٌ dan هَذِهِ حَدِيقَةٌ"
+        ],
+        answer: 3,
+        explanation: "مَلْعَبٌ adalah isim mudzakkar sehingga memakai هَذَا, sedangkan حَدِيقَةٌ berakhiran ta marbuthah (muannats) sehingga memakai هَذِهِ."
+      },
+      {
+        id: "ev6",
+        tp: "TP 1.3 (Isim Isyarah Jauh - Pengayaan)",
+        q: "6. Untuk menunjuk fasilitas sekolah yang letaknya jauh, kalimat yang tepat untuk <strong>'Itu taman'</strong> adalah ...",
+        options: [
+          "a. ذَلِكَ حَدِيقَةٌ",
+          "b. تِلْكَ حَدِيقَةٌ",
+          "c. هَذَا حَدِيقَةٌ",
+          "d. ذَلِكَ مَعْمَلٌ"
+        ],
+        answer: 1,
+        explanation: "حَدِيقَةٌ bersifat muannats, sehingga kata tunjuk jauh ('itu') yang tepat adalah تِلْكَ."
+      },
+      {
+        id: "ev7",
+        tp: "TP 1.3 (Mubtada' & Khabar)",
+        q: "7. Perhatikan kalimat <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>مَدْرَسَتُكُمْ جَمِيلَةٌ وَنَظِيفَةٌ</span>. Kedudukan kata <span class='arabic-text text-lg font-bold'>جَمِيلَةٌ</span> dalam susunan jumlah ismiyyah adalah sebagai ...",
+        options: [
+          "a. Mubtada' (Subjek)",
+          "b. Isim Isyarah (Kata Tunjuk)",
+          "c. Khabar (Predikat)",
+          "d. Harf Jar (Kata Depan)"
+        ],
+        answer: 2,
+        explanation: "مَدْرَسَتُكُمْ adalah Mubtada' (pokok pembicaraan), sedangkan جَمِيلَةٌ melengkapi informasi sehingga menjadi Khabar."
+      },
+      {
+        id: "ev8",
+        tp: "TP 1.3 (Keselarasan Mubtada'-Khabar)",
+        q: "8. Manakah susunan kalimat nominal (<em>Jumlah Ismiyyah</em>) yang paling tepat secara kaidah jenis kata (mudzakkar/muannats)?",
+        options: [
+          "a. الْمَسْجِدُ نَظِيفَةٌ",
+          "b. الْمَكْتَبَةُ نَظِيفٌ",
+          "c. هَذِهِ مَدْرَسَةٌ جَمِيلَةٌ",
+          "d. هَذَا سَبُّورَةٌ كَبِيرٌ"
+        ],
+        answer: 2,
+        explanation: "Pada هَذِهِ مَدْرَسَةٌ جَمِيلَةٌ, seluruh unsur selaras dalam bentuk muannats (هَذِهِ - مَدْرَسَةٌ - جَمِيلَةٌ)."
+      },
+      {
+        id: "ev9",
+        tp: "TP 1.4 (Muhadatsah & Adab)",
+        q: "9. Jika temanmu bertanya <span class='arabic-text text-xl font-bold text-emerald-900 px-1'>مَا اسْمُكِ؟</span> (ditujukan kepada siswi perempuan), jawaban perkenalan yang tepat dan santun adalah ...",
+        options: [
+          "a. اِسْمِي فَاطِمَةُ، أَنَا طَالِبَةٌ فِي الصَّفِّ السَّابِعِ",
+          "b. اِسْمِي فَاطِمَةُ، أَنَا طَالِبٌ فِي الصَّفِّ السَّابِعِ",
+          "c. عَفْوًا، هَيَّا إِلَى الْمَلْعَبِ",
+          "d. نَعَمْ، هَذَا فَصْلٌ جَدِيدٌ"
+        ],
+        answer: 0,
+        explanation: "Untuk penutur perempuan digunakan bentuk muannats طَالِبَةٌ (siswi)."
+      },
+      {
+        id: "ev10",
+        tp: "TP 1.4 (Muhadatsah Fasilitas)",
+        q: "10. Perhatikan percakapan rumpang berikut:<br/>أَحْمَدُ : <span class='arabic-text text-lg font-bold text-emerald-900'>هَلْ هَذَا مَقْصِفٌ؟</span><br/>يُوسُفُ : <span class='arabic-text text-lg font-bold text-emerald-900'>لَا، ...</span> (Bukan, ini kantor).<br/>Isian yang tepat adalah ...",
+        options: [
+          "a. هَذِهِ مَكْتَبٌ",
+          "b. هَذَا مَكْتَبٌ",
+          "c. نَعَمْ، هَذَا مَقْصِفٌ",
+          "d. هَذِهِ مَكْتَبَةٌ"
+        ],
+        answer: 1,
+        explanation: "Kantor dalam bahasa Arab adalah مَكْتَبٌ (mudzakkar), sehingga jawaban setelah لَا adalah هَذَا مَكْتَبٌ."
+      }
+    ];
+
+    const qiraahRubricCriteria = [
+      {
+        id: "qr_makhraj",
+        aspect: "1. Makhraj Huruf",
+        levels: [
+          { score: 4, label: "Semua huruf tepat (termasuk ع، ط، ظ)" },
+          { score: 3, label: "Sebagian kecil huruf keliru" },
+          { score: 2, label: "Banyak huruf keliru" },
+          { score: 1, label: "Hampir semua huruf keliru" }
+        ]
+      },
+      {
+        id: "qr_harakat",
+        aspect: "2. Ketepatan Harakat",
+        levels: [
+          { score: 4, label: "Semua harakat & panjang-pendek tepat" },
+          { score: 3, label: "1–2 kesalahan harakat" },
+          { score: 2, label: "3–5 kesalahan harakat" },
+          { score: 1, label: "Lebih dari 5 kesalahan harakat" }
+        ]
+      },
+      {
+        id: "qr_kelancaran",
+        aspect: "3. Kelancaran Membaca",
+        levels: [
+          { score: 4, label: "Lancar tanpa jeda ragu" },
+          { score: 3, label: "Sesekali terhenti" },
+          { score: 2, label: "Sering terhenti" },
+          { score: 1, label: "Terbata-bata, perlu dituntun" }
+        ]
+      },
+      {
+        id: "qr_sikap",
+        aspect: "4. Sikap & Partisipasi",
+        levels: [
+          { score: 4, label: "Memperhatikan dan aktif berpartisipasi" },
+          { score: 3, label: "Memperhatikan, cukup aktif" },
+          { score: 2, label: "Kurang memperhatikan" },
+          { score: 1, label: "Perlu diingatkan berulang" }
+        ]
+      }
+    ];
+
+    const muhadatsahRubricCriteria = [
+      {
+        id: "mh_pelafalan",
+        aspect: "1. Kelancaran & Pelafalan",
+        levels: [
+          { score: 4, label: "Lancar, pelafalan jelas dan tepat" },
+          { score: 3, label: "Cukup lancar, sedikit keliru" },
+          { score: 2, label: "Sering terhenti saat berdialog" },
+          { score: 1, label: "Sangat terbata-bata" }
+        ]
+      },
+      {
+        id: "mh_mufradat",
+        aspect: "2. Ketepatan Mufradat & Kalimat",
+        levels: [
+          { score: 4, label: "Semua mufradat & isim isyarah tepat" },
+          { score: 3, label: "1–2 kesalahan kecil" },
+          { score: 2, label: "3–4 kesalahan" },
+          { score: 1, label: "Lebih dari 4 kesalahan" }
+        ]
+      },
+      {
+        id: "mh_sikap",
+        aspect: "3. Sapaan Santun & Sikap",
+        levels: [
+          { score: 4, label: "Santun, ramah, menghargai lawan bicara" },
+          { score: 3, label: "Santun, kadang kurang kontak" },
+          { score: 2, label: "Kurang santun / ragu menyapa" },
+          { score: 1, label: "Perlu diingatkan berulang" }
+        ]
+      }
+    ];
+
+    let evalState = {
+      cognitiveScore: null,
+      qiraahScores: {},
+      muhadatsahScores: {}
+    };
+
+    function getPredicate(score) {
+      if (score >= 90) return "Sangat Baik (Mumtaz)";
+      if (score >= 80) return "Baik (Jayyid Jiddan)";
+      if (score >= 75) return "Cukup / Tuntas (Jayyid)";
+      return "Perlu Bimbingan (Remedial)";
+    }
+
+    function renderComprehensiveEval() {
+      const container = document.getElementById("eval-questions-list");
+      container.innerHTML = comprehensiveEvalData.map((item) => `
+        <div id="ev-card-${item.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-teal-100 text-teal-900">${item.tp}</span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-slate-800 mb-3 leading-relaxed">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.options.map((opt, idx) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="${item.id}" value="${idx}" class="text-emerald-700 focus:ring-emerald-500" />
+                <span class="arabic-text text-base font-medium">${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div id="ev-fb-${item.id}" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed"></div>
+        </div>
+      `).join("");
+    }
+
+    function gradeComprehensiveEval() {
+      let correctCount = 0;
+      comprehensiveEvalData.forEach((item) => {
+        const selected = document.querySelector(`input[name="${item.id}"]:checked`);
+        const card = document.getElementById(`ev-card-${item.id}`);
+        const fb = document.getElementById(`ev-fb-${item.id}`);
+        fb.classList.remove("hidden");
+
+        if (selected && parseInt(selected.value, 10) === item.answer) {
+          correctCount++;
+          card.className = "p-4 rounded-2xl bg-emerald-50/90 border border-emerald-400 transition";
+          fb.className = "mt-3 p-3 rounded-xl bg-emerald-100 text-emerald-950 text-xs leading-relaxed";
+          fb.innerHTML = `<strong>✓ Benar!</strong> ${item.explanation}`;
+        } else {
+          card.className = "p-4 rounded-2xl bg-rose-50/90 border border-rose-300 transition";
+          fb.className = "mt-3 p-3 rounded-xl bg-rose-100 text-rose-950 text-xs leading-relaxed";
+          fb.innerHTML = `<strong>✕ Kurang Tepat.</strong> Jawaban benar: <strong>${item.options[item.answer]}</strong>.<br/><span class="text-slate-700">Pembahasan: ${item.explanation}</span>`;
+        }
+      });
+
+      const finalCogScore = Math.round((correctCount / comprehensiveEvalData.length) * 100);
+      evalState.cognitiveScore = finalCogScore;
+
+      const badge = document.getElementById("eval-cog-badge");
+      badge.classList.remove("hidden");
+      document.getElementById("eval-cog-score-top").textContent = `${finalCogScore} / 100`;
+
+      updateEvalRecap();
+      showToast(`Evaluasi kognitif dikoreksi! Skor: ${finalCogScore}/100 (${getPredicate(finalCogScore)}).`, "🏆");
+    }
+
+    function resetComprehensiveEval() {
+      document.getElementById("eval-cognitive-form").reset();
+      document.getElementById("eval-cog-badge").classList.add("hidden");
+      evalState.cognitiveScore = null;
+      renderComprehensiveEval();
+      updateEvalRecap();
+      showToast("Soal evaluasi kognitif telah diatur ulang.", "🔄");
+    }
+
+    function renderRubrics() {
+      // Render Rubrik Qira'ah
+      const qContainer = document.getElementById("qiraah-rubric-container");
+      qContainer.innerHTML = qiraahRubricCriteria.map((crit) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-bold text-slate-800 mb-2">${crit.aspect}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${crit.levels.map((lvl) => `
+              <button type="button" onclick="selectRubricScore('qiraah', '${crit.id}', ${lvl.score})" id="btn-${crit.id}-${lvl.score}" class="rubric-btn-qiraah-${crit.id} text-left p-2 rounded-xl border border-slate-200 bg-white hover:border-teal-400 text-[11px] transition flex items-start gap-2">
+                <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0">${lvl.score}</span>
+                <span class="text-slate-700 leading-snug">${lvl.label}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      // Render Rubrik Muhadatsah
+      const mContainer = document.getElementById("muhadatsah-rubric-container");
+      mContainer.innerHTML = muhadatsahRubricCriteria.map((crit) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-bold text-slate-800 mb-2">${crit.aspect}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${crit.levels.map((lvl) => `
+              <button type="button" onclick="selectRubricScore('muhadatsah', '${crit.id}', ${lvl.score})" id="btn-${crit.id}-${lvl.score}" class="rubric-btn-muhadatsah-${crit.id} text-left p-2 rounded-xl border border-slate-200 bg-white hover:border-amber-400 text-[11px] transition flex items-start gap-2">
+                <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0">${lvl.score}</span>
+                <span class="text-slate-700 leading-snug">${lvl.label}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectRubricScore(type, critId, score) {
+      const targetMap = type === "qiraah" ? evalState.qiraahScores : evalState.muhadatsahScores;
+      targetMap[critId] = score;
+
+      // Reset tampilan tombol pada kriteria tersebut
+      document.querySelectorAll(`.rubric-btn-${type}-${critId}`).forEach((btn) => {
+        btn.classList.remove("bg-teal-700", "bg-amber-600", "text-white", "border-teal-700", "border-amber-600", "ring-2", "ring-teal-300", "ring-amber-300");
+        btn.classList.add("bg-white", "border-slate-200");
+        const badge = btn.querySelector("span:first-child");
+        badge.className = "w-5 h-5 rounded-md bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0";
+        const label = btn.querySelector("span:last-child");
+        label.className = "text-slate-700 leading-snug";
+      });
+
+      // Sorot tombol terpilih
+      const activeBtn = document.getElementById(`btn-${critId}-${score}`);
+      activeBtn.classList.remove("bg-white", "border-slate-200");
+      if (type === "qiraah") {
+        activeBtn.classList.add("bg-teal-700", "border-teal-700", "ring-2", "ring-teal-300");
+      } else {
+        activeBtn.classList.add("bg-amber-600", "border-amber-600", "ring-2", "ring-amber-300");
+      }
+      activeBtn.querySelector("span:first-child").className = "w-5 h-5 rounded-md bg-white text-slate-900 font-extrabold flex items-center justify-center shrink-0";
+      activeBtn.querySelector("span:last-child").className = "text-white font-semibold leading-snug";
+
+      updateRubricDisplays();
+      updateEvalRecap();
+    }
+
+    function resetRubric(type) {
+      if (type === "qiraah") evalState.qiraahScores = {};
+      else evalState.muhadatsahScores = {};
+      renderRubrics();
+      // Kembalikan highlight yang masih ada di tipe lainnya
+      Object.entries(evalState.qiraahScores).forEach(([k, v]) => selectRubricScore("qiraah", k, v));
+      Object.entries(evalState.muhadatsahScores).forEach(([k, v]) => selectRubricScore("muhadatsah", k, v));
+      updateRubricDisplays();
+      updateEvalRecap();
+    }
+
+    function getQiraahResult() {
+      const vals = Object.values(evalState.qiraahScores);
+      if (vals.length === 0) return null;
+      const raw = vals.reduce((a, b) => a + b, 0);
+      const pct = Math.round((raw / 16) * 100);
+      return { raw, pct, count: vals.length };
+    }
+
+    function getMuhadatsahResult() {
+      const vals = Object.values(evalState.muhadatsahScores);
+      if (vals.length === 0) return null;
+      const raw = vals.reduce((a, b) => a + b, 0);
+      const pct = Math.round((raw / 12) * 100);
+      return { raw, pct, count: vals.length };
+    }
+
+    function updateRubricDisplays() {
+      const qRes = getQiraahResult();
+      document.getElementById("qiraah-rubric-display").textContent = qRes
+        ? `${qRes.raw}/16 (${qRes.pct})`
+        : "0/16 (0)";
+
+      const mRes = getMuhadatsahResult();
+      document.getElementById("muhadatsah-rubric-display").textContent = mRes
+        ? `${mRes.raw}/12 (${mRes.pct})`
+        : "0/12 (0)";
+    }
+
+    function setTpStatusBadge(elementId, score) {
+      const el = document.getElementById(elementId);
+      if (score === null || score === undefined) {
+        el.className = "px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 font-bold";
+        el.textContent = "Belum";
+        return;
+      }
+      if (score >= 75) {
+        el.className = "px-2.5 py-1 rounded-lg bg-emerald-400 text-emerald-950 font-extrabold";
+        el.textContent = "Tuntas";
+      } else {
+        el.className = "px-2.5 py-1 rounded-lg bg-amber-300 text-amber-950 font-extrabold";
+        el.textContent = "Bimbingan";
+      }
+    }
+
+    function updateEvalRecap() {
+      const name = document.getElementById("eval-student-name").value.trim() || "Peserta Didik (Belum Diisi)";
+      const studentClass = document.getElementById("eval-student-class").value;
+      const dateVal = document.getElementById("eval-date").value || "-";
+
+      document.getElementById("recap-display-name").textContent = name;
+      document.getElementById("recap-display-meta").textContent = `Kelas ${studentClass} • Tanggal: ${dateVal}`;
+
+      const cog = evalState.cognitiveScore;
+      const qRes = getQiraahResult();
+      const mRes = getMuhadatsahResult();
+
+      document.getElementById("recap-score-cog").textContent = cog !== null ? `${cog}` : "-";
+      document.getElementById("recap-score-qiraah").textContent = qRes ? `${qRes.pct}` : "-";
+      document.getElementById("recap-score-muhadatsah").textContent = mRes ? `${mRes.pct}` : "-";
+
+      const activeScores = [];
+      if (cog !== null) activeScores.push(cog);
+      if (qRes) activeScores.push(qRes.pct);
+      if (mRes) activeScores.push(mRes.pct);
+
+      if (activeScores.length > 0) {
+        const avg = Math.round(activeScores.reduce((a, b) => a + b, 0) / activeScores.length);
+        document.getElementById("recap-score-average").textContent = `${avg}`;
+        document.getElementById("recap-score-note").textContent = `Dari ${activeScores.length} komponen dinilai`;
+        document.getElementById("recap-final-predicate").textContent = getPredicate(avg);
+      } else {
+        document.getElementById("recap-score-average").textContent = "-";
+        document.getElementById("recap-score-note").textContent = "Rata-rata komponen dinilai";
+        document.getElementById("recap-final-predicate").textContent = "Menunggu Penilaian";
+      }
+
+      // Pembaruan status ketuntasan TP 1.1 - 1.4
+      const tp1Score = qRes ? qRes.pct : cog;
+      const tp2Score = cog;
+      const tp3Score = cog;
+      const tp4Score = mRes ? mRes.pct : cog;
+
+      setTpStatusBadge("status-tp-1", tp1Score);
+      setTpStatusBadge("status-tp-2", tp2Score);
+      setTpStatusBadge("status-tp-3", tp3Score);
+      setTpStatusBadge("status-tp-4", tp4Score);
+    }
+
+    function copyEvalSummary() {
+      const name = document.getElementById("eval-student-name").value.trim() || "(Belum diisi)";
+      const studentClass = document.getElementById("eval-student-class").value;
+      const dateVal = document.getElementById("eval-date").value || "-";
+      const cog = evalState.cognitiveScore !== null ? `${evalState.cognitiveScore}/100` : "Belum dinilai";
+      const qRes = getQiraahResult();
+      const mRes = getMuhadatsahResult();
+      const qText = qRes ? `${qRes.raw}/16 (${qRes.pct}/100)` : "Belum dinilai";
+      const mText = mRes ? `${mRes.raw}/12 (${mRes.pct}/100)` : "Belum dinilai";
+      const avgText = document.getElementById("recap-score-average").textContent;
+      const predText = document.getElementById("recap-final-predicate").textContent;
+      const refEasy = document.getElementById("eval-ref-easy").value.trim() || "-";
+      const refHard = document.getElementById("eval-ref-hard").value.trim() || "-";
+
+      const summaryText = [
+        "=== REKAP EVALUASI BAHASA ARAB KELAS VII ===",
+        "Tema: At-Ta'aruf wa Al-Marafiq Al-Madrasiyyah",
+        "Sekolah: SMP Muhammadiyah 1 Surabaya",
+        `Nama: ${name}`,
+        `Kelas: ${studentClass} | Tanggal: ${dateVal}`,
+        "-------------------------------------------",
+        `1. Evaluasi Kognitif (TP 1.1-1.4): ${cog}`,
+        `2. Rubrik Qira'ah (TP 1.1): ${qText}`,
+        `3. Rubrik Muhadatsah (TP 1.4): ${mText}`,
+        `Nilai Gabungan Akhir: ${avgText} (${predText})`,
+        "-------------------------------------------",
+        `Refleksi Mudah: ${refEasy}`,
+        `Refleksi Perlu Latihan: ${refHard}`
+      ].join("\n");
+
+      const tempInput = document.createElement("textarea");
+      tempInput.value = summaryText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      showToast("Rekap hasil evaluasi berhasil disalin ke papan klip!", "📋");
+    }
+
+    function printEvalReport() {
+      updateEvalRecap();
+      window.print();
+    }
+
+    // ==================== INISIALISASI HALAMAN ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderDialog();
+      renderComprehension();
+      updateFlashcardUI();
+      renderVocabGrid("all");
+      renderNahwuTable();
+      renderQuiz();
+      updateMuhadatsah();
+
+      // Inisialisasi Tab Evaluasi
+      const todayISO = new Date().toISOString().split("T")[0];
+      document.getElementById("eval-date").value = todayISO;
+      renderComprehensiveEval();
+      renderRubrics();
+      updateEvalRecap();
+    });
+  </script>
+</body>
+</html>
