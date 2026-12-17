@@ -1,0 +1,368 @@
+```html
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التَّعَارُفُ وَالْمَرَافِقُ الْمَدْرَسِيَّةُ - Media Pembelajaran Bahasa Arab Kelas VII</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Amiri / Noto Naskh Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['"Scheherazade New"', '"Noto Naskh Arabic"', 'Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Pengaturan tipografi Arab dan efek kartu balik 3D */
+    .arabic-text {
+      font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.15;
+    }
+    .arabic-lg {
+      font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.25;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom scrollbar lembut untuk navigasi tab di perangkat mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Pengaturan khusus cetak / simpan PDF laporan evaluasi */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, nav, footer, .no-print {
+        display: none !important;
+      }
+      #tab-evaluasi {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-emerald-50/60 text-slate-800 min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast / Kotak Pesan Notifikasi (Pengganti alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-emerald-900 text-white px-5 py-3.5 shadow-xl border border-emerald-700 transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span id="toast-icon" class="text-amber-300 text-lg mt-0.5">✦</span>
+      <p id="toast-message" class="text-sm font-medium leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Modal Pembuka Islami & Panca Cinta -->
+  <div id="islamic-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-emerald-100 relative">
+      <div class="flex items-center justify-between mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+          Pembiasaan Islami & Panca Cinta
+        </span>
+        <button onclick="toggleModal('islamic-modal', false)" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-800 to-teal-900 text-white rounded-2xl p-5 mb-5 text-center shadow-inner">
+        <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-2">Salam & Doa Sebelum Belajar</p>
+        <p class="arabic-lg text-2xl sm:text-3xl font-bold text-white mb-2">
+          السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+        </p>
+        <p class="arabic-lg text-xl sm:text-2xl text-amber-200 mb-2">
+          رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا وَرَسُولًا. رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا
+        </p>
+        <p class="text-xs text-emerald-100 italic">
+          "Aku ridha Allah sebagai Tuhanku, Islam sebagai agamaku, dan Muhammad sebagai Nabi dan Rasul. Ya Rabbku, tambahkanlah ilmu kepadaku dan berilah aku pemahaman."
+        </p>
+      </div>
+
+      <div class="space-y-3 mb-6">
+        <h3 class="font-bold text-slate-800 text-sm">Nilai Panca Cinta yang Kita Tanamkan Hari Ini:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <p class="font-bold text-emerald-900 mb-1">1. Cinta Allah & Rasul-Nya</p>
+            <p class="text-slate-600">Membiasakan salam, doa, adab Islami, dan salat berjamaah.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <p class="font-bold text-amber-900 mb-1">2. Cinta Ilmu</p>
+            <p class="text-slate-600">Tekun menghafal mufradat bahasa Al-Qur'an dan jujur berlatih.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-teal-50 border border-teal-200">
+            <p class="font-bold text-teal-900 mb-1">3. Cinta Diri & Sesama</p>
+            <p class="text-slate-600">Ramah menyapa teman, menjaga kebersihan, dan saling menghargai.</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="toggleModal('islamic-modal', false)" class="w-full py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition shadow-md">
+        Bismillah, Mulai Belajar
+      </button>
+    </div>
+  </div>
+
+  <!-- Header Utama -->
+  <header class="bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-800 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              Bahasa Arab • Fase D / Kelas VII
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-emerald-100">
+              SMP Muhammadiyah 1 Surabaya
+            </span>
+          </div>
+          <h1 class="arabic-lg text-3xl sm:text-4xl font-bold text-white tracking-wide">
+            التَّعَارُفُ وَالْمَرَافِقُ الْمَدْرَسِيَّةُ
+          </h1>
+          <p class="text-emerald-100 text-sm sm:text-base font-medium mt-0.5">
+            At-Ta'aruf wa Al-Marafiq Al-Madrasiyyah — Perkenalan Diri dan Fasilitas Sekolah
+          </p>
+        </div>
+
+        <!-- Tombol Aksi Header -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="toggleModal('islamic-modal', true)" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-semibold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+            <span>🤲</span>
+            <span>Salam, Doa & Panca Cinta</span>
+          </button>
+          <button onclick="speakArabic('السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، أَهْلًا وَسَهْلًا')" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-medium text-xs sm:text-sm border border-white/20 transition flex items-center gap-2">
+            <span>🔊</span>
+            <span>Sapaan Arab</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner Panca Cinta Ringkas -->
+      <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-emerald-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-amber-300">Panca Cinta:</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10">Cinta Allah & Rasul-Nya</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10">Cinta Ilmu</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10">Cinta Diri & Sesama</span>
+        </div>
+        <div class="text-emerald-200">
+          Alokasi: 2 JP × 40 Menit • Semester Ganjil
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Tab -->
+    <nav class="bg-emerald-950/50 border-t border-white/10 sticky top-0 z-30 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex overflow-x-auto no-scrollbar gap-1.5 py-2.5" role="tablist">
+          <button onclick="switchTab('tab-qiraah')" id="btn-tab-qiraah" class="tab-btn active-tab shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white text-emerald-900 shadow">
+            <span>📖</span>
+            <span>1. Qira'ah (Teks)</span>
+          </button>
+          <button onclick="switchTab('tab-mufradat')" id="btn-tab-mufradat" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>🗂️</span>
+            <span>2. Mufradat & Flashcard</span>
+          </button>
+          <button onclick="switchTab('tab-nahwu')" id="btn-tab-nahwu" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>🧩</span>
+            <span>3. Nahwu (Kaidah)</span>
+          </button>
+          <button onclick="switchTab('tab-kuis')" id="btn-tab-kuis" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>✍️</span>
+            <span>4. Kuis Interaktif</span>
+          </button>
+          <button onclick="switchTab('tab-muhadatsah')" id="btn-tab-muhadatsah" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+            <span>🗣️</span>
+            <span>5. Muhadatsah & Kitabah</span>
+          </button>
+          <button onclick="switchTab('tab-evaluasi')" id="btn-tab-evaluasi" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-amber-200 hover:bg-white/10 border border-amber-400/30">
+            <span>📊</span>
+            <span>6. Evaluasi & Rubrik</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: QIRA'AH ==================== -->
+    <section id="tab-qiraah" class="tab-panel space-y-6">
+      <!-- Info & Kontrol Qira'ah -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tujuan Pembelajaran 1.1 & 1.2</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Teks Percakapan (اَلْحِوَارُ)</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Simak pelafalan, perhatikan makhraj huruf (<span class="arabic-text font-bold text-emerald-800 px-1">ع، ط، ظ</span>) serta panjang-pendek harakat, lalu latih secara berpasangan.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="toggleAllTranslations()" id="btn-toggle-all-trans" class="px-4 py-2.5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold text-xs sm:text-sm transition">
+              👁️ Tampilkan Semua Terjemahan
+            </button>
+            <button onclick="playFullDialog()" id="btn-play-all" class="px-4 py-2.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+              ▶️ Putar Dialog Penuh
+            </button>
+          </div>
+        </div>
+
+        <!-- Panduan Makhraj Singkat -->
+        <div class="mt-4 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex flex-wrap items-center gap-3 text-xs text-amber-950">
+          <span class="font-bold px-2.5 py-1 rounded-lg bg-amber-200/70">Fokus Makhraj & Harakat:</span>
+          <span><strong>ع</strong> (tenggorokan tengah: <em>'afwan, mal'abun, wasi'atun</em>)</span>
+          <span>•</span>
+          <span><strong>ط</strong> (tebal: <em>thalibun</em>)</span>
+          <span>•</span>
+          <span><strong>ظ</strong> (tebal ujung lidah: <em>nazhifatun</em>)</span>
+        </div>
+      </div>
+
+      <!-- Daftar 12 Baris Dialog -->
+      <div id="dialog-container" class="space-y-3.5">
+        <!-- Diisi via JavaScript -->
+      </div>
+
+      <!-- Latihan Pemahaman Teks (5 Soal: 3 Tersurat & 2 Tersirat) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Pemahaman Bacaan (TP 1.2)</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">5 Pertanyaan Pemahaman Teks (Tersurat & Tersirat)</h3>
+          </div>
+          <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 text-slate-600">Klik tombol untuk cek kunci & pembahasan</span>
+        </div>
+
+        <div id="comprehension-container" class="space-y-4">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MUFRADAT & FLASHCARD ==================== -->
+    <section id="tab-mufradat" class="tab-panel hidden space-y-6">
+      <!-- Mode Flashcard Interaktif -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Latihan Hafalan Mandiri</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Kartu Balik Mufradat (Flashcards)</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="flashcard-filter" onchange="filterFlashcards()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="all">Semua Kosakata (33)</option>
+              <option value="inti">Kosakata Teks Inti (23)</option>
+              <option value="pengayaan">Pengayaan Fasilitas (10)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Kartu 3D -->
+        <div class="max-w-lg mx-auto">
+          <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-64 sm:h-72 w-full">
+            <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+              <!-- Sisi Depan (Arab) -->
+              <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-emerald-800 to-teal-900 text-white p-6 flex flex-col items-center justify-between shadow-lg border border-emerald-700">
+                <div class="w-full flex items-center justify-between text-xs text-emerald-200">
+                  <span id="fc-badge-cat" class="px-3 py-1 rounded-full bg-white/10 font-medium">Kosakata Inti</span>
+                  <span id="fc-counter">1 / 33</span>
+                </div>
+                <div class="text-center my-auto">
+                  <p id="fc-arabic" class="arabic-lg text-4xl sm:text-5xl font-bold text-white mb-2">مَسْجِدٌ</p>
+                  <p class="text-xs text-amber-300">Ketuk kartu untuk melihat arti & jenis kata</p>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard()" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition">
+                  🔊 Dengarkan Pelafalan
+                </button>
+              </div>
+
+              <!-- Sisi Belakang (Arti & Gender) -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-white text-slate-800 p-6 flex flex-col items-center justify-between shadow-lg border-2 border-emerald-600">
+                <div class="w-full flex items-center justify-between text-xs">
+                  <span id="fc-gender-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold">Mudzakkar (هَذَا)</span>
+                  <span class="text-slate-400">Ketuk untuk kembali</span>
+                </div>
+                <div class="text-center my-auto space-y-2">
+                  <p id="fc-meaning" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">Masjid</p>
+                  <p id="fc-arabic-small" class="arabic-text text-2xl text-slate-600">مَسْجِدٌ</p>
+                  <p id="fc-note" class="text-xs text-slate-500 max-w-xs mx-auto">Contoh: هَذَا مَسْجِدٌ (Ini masjid)</p>
+                </div>
+                <div class="text-xs font-medium text-teal-700">
+                  SMP Muhammadiyah 1 Surabaya
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigasi Flashcard -->
+          <div class="flex items-center justify-center gap-3 mt-5">
+            <button onclick="prevCard()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition">
+              ← Sebelumnya
+            </button>
+            <button onclick="shuffleCard()" class="px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs sm:text-sm transition">
+              🔀 Acak
+            </button>
+            <button onclick="nextCard()" class="px-4 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm transition">
+              Selanjutnya →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Lengkap Kosakata -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-emerald-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Daftar Mufradat (اَلْمُفْرَدَاتُ)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Klik ikon speaker untuk mendengarkan bacaan tiap kosakata.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setVocabFilter('all')" id="vfilter-all" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white">Semua</button>
+            <button onclick="setVocabFilter('inti')" id="vfilter-inti" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Teks Inti</button>
+            <button onclick="setVocabFilter('pengayaan')" id="vfilter-pengayaan" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Pengayaan Fasilitas</button>
+          </div>
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NAHWU ==================== -->
+    <section id="tab-nahwu" class="tab-panel hidden space-y-6">
+      <!-- Kartu Konsep Isim Isyarah -->
+      <div class
